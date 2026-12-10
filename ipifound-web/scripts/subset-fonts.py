@@ -14,6 +14,7 @@ from fontTools.varLib import instancer
 
 root = Path(__file__).resolve().parent.parent
 fonts = root / "public/fonts"
+sources = root / "fonts-src"
 noto_source, hand_source = map(Path, sys.argv[1:3])
 
 chars = set(string.printable) | set("，。、！？：；“”‘’（）《》【】—…·～￥")
@@ -38,6 +39,6 @@ def write_subset(font: TTFont, output: Path) -> None:
 
 for weight in (300, 400, 500, 700):
     variable = TTFont(noto_source)
-    write_subset(instancer.instantiateVariableFont(variable, {"wght": weight}), fonts / f"noto-{weight}.ttf")
+    write_subset(instancer.instantiateVariableFont(variable, {"wght": weight}), sources / f"noto-{weight}.ttf")
 
-write_subset(TTFont(hand_source), fonts / "hand.ttf")
+write_subset(TTFont(hand_source), sources / "hand.ttf")

@@ -20,7 +20,7 @@ const blinker = localFont({ src: [
   { path: "../../public/fonts/blinker-400.woff2", weight: "400" },
   { path: "../../public/fonts/blinker-600.woff2", weight: "600" },
   { path: "../../public/fonts/blinker-700.woff2", weight: "700" },
-], variable: "--font-blinker", display: "swap", preload: false });
+], variable: "--font-blinker", display: "swap", preload: true });
 const handwriting = localFont({ src: "../../public/fonts/hand.woff2", variable: "--font-handwriting", display: "swap", preload: false });
 
 export const metadata: Metadata = {

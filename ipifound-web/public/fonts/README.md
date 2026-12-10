@@ -8,7 +8,8 @@ hand.*: 851手書き雑フォント (851tegakizatsu) by 851 (https://pm85122.ona
 the handwriting face used in the Figma design; supplied by the design team.
 
 Noto Sans SC and 851tegakizatsu are subset to every character in src/
-(listed in subset-chars.txt). After adding copy, regenerate:
+(listed in subset-chars.txt). Intermediate TTFs live in fonts-src/ so they are
+not deployed. After adding copy, regenerate:
 
   python scripts/subset-fonts.py <NotoSansSC[wght].ttf> <851tegaki_zatsu_normal_0883.ttf>
   python scripts/optimize-fonts.py

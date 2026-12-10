@@ -2,12 +2,13 @@
 from pathlib import Path
 from fontTools.ttLib import TTFont
 
-root = Path(__file__).resolve().parent.parent / 'public/fonts'
+root = Path(__file__).resolve().parent.parent
+sources, fonts = root / 'fonts-src', root / 'public/fonts'
 before = after = 0
-for source in sorted(root.glob('*.ttf')):
+for source in sorted(sources.glob('*.ttf')):
     font = TTFont(source)
     font.flavor = 'woff2'
-    output = source.with_suffix('.woff2')
+    output = fonts / source.with_suffix('.woff2').name
     font.save(output)
     before += source.stat().st_size
     after += output.stat().st_size
