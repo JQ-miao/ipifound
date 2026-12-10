@@ -2,15 +2,33 @@ import { asset } from "@/lib/asset";
 import type { Personality } from "@/lib/personalities";
 import Link from "next/link";
 import { OutlinedLabel } from "@/components/ui/OutlinedLabel";
+import { InventoryGrid } from "@/components/inventory/InventoryGrid";
+
+// Figma draws mascots only on these zodiac pages; the dragon page still holds rabbit placeholders.
+// Paths stay literal so scripts/optimize-assets.mjs can find them.
+const MASCOTS: Record<string, { icon: string; iconW: number; iconH: number; decor: string }> = {
+  rat: { icon: "/figma/zodiacs/inventory/rat-icon.svg", iconW: 64, iconH: 52, decor: "/figma/zodiacs/inventory/rat-decor.svg" },
+  ox: { icon: "/figma/zodiacs/inventory/ox-icon.svg", iconW: 68, iconH: 68, decor: "/figma/zodiacs/inventory/ox-decor.svg" },
+  tiger: { icon: "/figma/zodiacs/inventory/tiger-icon.svg", iconW: 68, iconH: 68, decor: "/figma/zodiacs/inventory/tiger-decor.svg" },
+  rabbit: { icon: "/figma/zodiacs/inventory/rabbit-icon.png", iconW: 68, iconH: 68, decor: "/figma/zodiacs/inventory/rabbit-decor.svg" },
+  horse: { icon: "/figma/zodiacs/inventory/horse-icon.svg", iconW: 68, iconH: 68, decor: "/figma/zodiacs/inventory/horse-decor.svg" },
+  goat: { icon: "/figma/zodiacs/inventory/goat-icon.svg", iconW: 68, iconH: 68, decor: "/figma/zodiacs/inventory/goat-decor.svg" },
+  monkey: { icon: "/figma/zodiacs/inventory/monkey-icon.svg", iconW: 68, iconH: 68, decor: "/figma/zodiacs/inventory/monkey-decor.svg" },
+};
 
 /** One template for all twelve zodiacs and all nine date numbers. */
 export function InventoryResults({ backHref, backLabel, personality: p }: {
   backHref: string; backLabel: string; personality: Personality;
 }) {
+  const mascot = MASCOTS[p.id];
+  const items = Array.from({ length: 12 }, (_, i) => {
+    const n = String(i + 1).padStart(2, "0");
+    return { src: asset(`/figma/inventory/${n}.png`), alt: `${p.name}型灵感库存 ${n}` };
+  });
   return (
     <main className="bg-white text-ink">
       <div className="px-[120px] pt-[30px]">
-        <Link href={backHref} aria-label={backLabel} className="sketch-button relative inline-flex h-[48px] w-[136px] items-center justify-center">
+        <Link href={backHref} prefetch={false} aria-label={backLabel} className="sketch-button relative inline-flex h-[48px] w-[136px] items-center justify-center">
           <img decoding="async" src={asset("/figma/ui/btn-back.svg")} alt="" aria-hidden className="button-shape pointer-events-none absolute inset-[-2px] size-[calc(100%+4px)] max-w-none" />
           <span className="relative z-10 flex items-center gap-[6px] leading-none">
             <img decoding="async" src={asset("/figma/ui/btn-back-icon.svg")} alt="" aria-hidden className="button-icon size-[26px] shrink-0 -scale-x-100" />
@@ -49,16 +67,15 @@ export function InventoryResults({ backHref, backLabel, personality: p }: {
         <div className="relative h-[1040px]">
           <img decoding="async" src={asset("/figma/ui/pick-yours.svg")} alt="Pick yours!" width={230} height={78} className="pointer-events-none absolute top-0 left-[28px] z-10 h-[78px] w-[230px] max-w-none" />
           <div className="absolute top-[38px] h-[1002px] w-full bg-[#f3f4eb] px-[104px] pt-[60px]">
-            <img decoding="async" src={asset("/figma/ui/rat-icon.svg")} alt="" aria-hidden className="pointer-events-none absolute top-[60px] left-[24px] h-[52px] w-[64px]" />
+            {mascot ? (
+              <img decoding="async" src={asset(mascot.icon)} alt="" aria-hidden width={mascot.iconW} height={mascot.iconH} className="pointer-events-none absolute object-contain" style={{ left: 104 - 16 - mascot.iconW, top: 60, width: mascot.iconW, height: mascot.iconH }} />
+            ) : null}
             <h2 className="text-[24px] leading-[24px] font-bold">{p.name}型品牌适配的灵感库存</h2>
             <p className="mt-[8px] h-[24px] text-[16px] leading-[24px]">{p.inventoryIntro}</p>
-            <ul className="mt-[30px] grid grid-cols-4 gap-[16px]">
-              {Array.from({ length: 12 }, (_, i) => {
-                const n = String(i + 1).padStart(2, "0");
-                return <li key={n} className="h-[248px] w-[236px] overflow-hidden bg-white"><img decoding="async" src={asset(`/figma/inventory/${n}.png`)} alt={`${p.name}型灵感库存 ${n}`} width={236} height={248} loading="lazy" className="size-full object-cover" /></li>;
-              })}
-            </ul>
-            <img decoding="async" src={asset("/figma/ui/rat-chair.svg")} alt="" aria-hidden className="pointer-events-none absolute right-[12px] bottom-[-16px] h-[100px] w-[100px] object-contain" />
+            <InventoryGrid items={items} />
+            {mascot ? (
+              <img decoding="async" src={asset(mascot.decor)} alt="" aria-hidden className="pointer-events-none absolute right-[12px] bottom-[-16px] h-[100px] w-[100px] object-contain" />
+            ) : null}
           </div>
         </div>
       </section>

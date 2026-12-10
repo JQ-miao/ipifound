@@ -63,7 +63,7 @@ export function ZodiacFilter() {
                 return (
                   <label
                     key={zodiac.id}
-                    className="relative flex h-[226px] w-[54px] cursor-pointer flex-col items-center justify-end"
+                    className="group relative flex h-[226px] w-[54px] cursor-pointer flex-col items-center justify-end"
                   >
                     {selected === zodiac.id && <span aria-hidden className="pointer-events-none absolute top-0 left-0 h-[166px] w-[54px]">
                       <img loading="lazy" decoding="async" src={asset("/design/ui/select-beam.svg")} alt="" className="absolute top-[11px] left-[-1px] h-[156px] w-[56px] max-w-none mix-blend-darken" />
@@ -77,10 +77,10 @@ export function ZodiacFilter() {
                       alt=""
                       width={displayW}
                       height={displayH}
-                      className="absolute max-w-none"
+                      className="absolute max-w-none transition-transform duration-150 group-hover:-translate-y-[6px] group-active:translate-y-0"
                       style={{ left, top, width: displayW, height: displayH }}
                     />
-                    <span className="font-hand text-[16px] leading-none text-ink">
+                    <span className="font-hand text-[16px] leading-none text-ink transition-colors group-hover:text-radio">
                       {zodiac.name}
                     </span>
                     <span className="relative mt-4 block size-5">

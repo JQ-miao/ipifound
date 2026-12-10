@@ -1,9 +1,9 @@
 import { SiteHeader } from "@/components/home/SiteHeader";
 import { TrackingEyes } from "@/components/service/TrackingEyes";
 import { AdvantagesVideo } from "@/components/service/AdvantagesVideo";
-import Link from "next/link";
 import { asset } from "@/lib/asset";
 import { OutlinedLabel } from "@/components/ui/OutlinedLabel";
+import type { ReactNode } from "react";
 
 const STAGE_HEIGHT = 5876;
 
@@ -51,12 +51,22 @@ const CARDS: Art[] = [
 ];
 
 const CARD_ART: Art[] = [
+  { src: "/figma/service/illu-1-cards.png", x: 412, y: 3547, w: 168, h: 118 },
   { src: "/figma/service/illu-2.png", x: 661.2, y: 3548.5, w: 173.4, h: 117.27 },
   { src: "/figma/service/illu-3.png", x: 954.64, y: 3554.29, w: 139.05, h: 123.12 },
   { src: "/figma/service/illu-4.png", x: 435.47, y: 3805.68, w: 119.02, h: 106.87 },
   { src: "/figma/service/illu-5.png", x: 686.85, y: 3817.99, w: 160.14, h: 105.76 },
   { src: "/figma/service/illu-6.png", x: 964.91, y: 3808.68, w: 104.66, h: 103.44 },
 ];
+
+// Figma 201:2811-2816 title pills and 201:2952-2955 arrows between cards.
+const TITLE_PILLS = [
+  [395.5, 3669.2], [654.9, 3669.2], [920.6, 3669.2],
+  [395.5, 3917.7], [654.9, 3917.7], [920.6, 3917.7],
+] as const;
+const CARD_ARROWS = [
+  [599.6, 3628.2], [859.2, 3628.2], [599.6, 3876.6], [859.2, 3876.6],
+] as const;
 
 const CARD_COPY = [
   {
@@ -136,9 +146,38 @@ function SvgMark({
   );
 }
 
+/** Hand-drawn underline anchored to its words (offsets from the Figma line box), so it follows the text. */
+function Underlined({ src, x, y, w, h, children }: { src: string; x: number; y: number; w: number; h: number; children: ReactNode }) {
+  return (
+    <span className="relative inline-block">
+      {children}
+      <img
+        loading="lazy"
+        decoding="async"
+        src={asset(src)}
+        alt=""
+        aria-hidden
+        width={w}
+        height={h}
+        className="pointer-events-none absolute max-w-none"
+        style={{ left: x, top: y, width: w, height: h }}
+      />
+    </span>
+  );
+}
+
 export function ServiceContent() {
   return (
     <div className="relative w-[1440px] text-ink" style={{ height: STAGE_HEIGHT }}>
+      <img
+        src={asset("/figma/service/wave.png")}
+        alt=""
+        aria-hidden
+        loading="lazy"
+        decoding="async"
+        className="full-bleed pointer-events-none absolute max-w-none"
+        style={{ top: 2492, height: 212 }}
+      />
       <ArtLayer
         src="/figma/service/origami.png"
         x={334.12}
@@ -148,7 +187,6 @@ export function ServiceContent() {
       />
       <ArtLayer src="/figma/service/about-bg.png" x={77} y={4229} w={1287} h={888} />
       <ArtLayer src="/figma/service/bg-process.png" x={0} y={144} w={1440} h={1890} />
-      <ArtLayer src="/figma/service/wave.png" x={0} y={2492} w={1440} h={212} />
       <TrackingEyes />
       <ArtLayer src="/figma/service/hanger.png" x={640} y={-1} w={167} h={210.83} />
 
@@ -232,9 +270,9 @@ export function ServiceContent() {
       {/* Figma 16:2612 / 16:2613 scribble underlines under subtitle */}
       <ArtLayer src="/figma/service/ul-adv-1.png" x={690.95} y={3347.04} w={142.62} h={12.31} />
       <ArtLayer src="/figma/service/ul-adv-2.png" x={854.09} y={3347.04} w={106.71} h={12.31} />
-      <Link
-        href="/#birthday"
-        className="absolute flex items-center justify-center"
+      <a
+        href="#steps"
+        className="group absolute flex items-center justify-center transition-transform duration-150 hover:-translate-y-[3px] hover:-rotate-1 active:translate-y-[1px] active:rotate-0"
         style={{ left: 566, top: 3403, width: 337.57, height: 61.14 }}
         aria-label="把复杂的工作提前备好"
       >
@@ -244,7 +282,7 @@ export function ServiceContent() {
           src={asset("/figma/service/ui/btn-search.svg")}
           alt=""
           aria-hidden
-          className="pointer-events-none absolute inset-0 size-full max-w-none"
+          className="pointer-events-none absolute inset-0 size-full max-w-none transition-[filter] duration-150 group-hover:drop-shadow-[4px_4px_0_#333441] group-active:brightness-75 group-active:drop-shadow-none"
           width={338}
           height={61}
         />
@@ -261,7 +299,8 @@ export function ServiceContent() {
             height={31}
           />
         </span>
-      </Link>
+      </a>
+      <div id="steps" className="absolute scroll-mt-[24px]" style={{ left: 220, top: 3480 }} />
 
       <ArtLayer
         src="/figma/service/bubble-left.png"
@@ -281,7 +320,7 @@ export function ServiceContent() {
         h={112}
       />
       <p
-        className="absolute text-center text-[16px] leading-6 font-medium whitespace-nowrap text-ink"
+        className="font-hand absolute text-center text-[18px] leading-6 whitespace-nowrap text-ink"
         style={{ left: 955, top: 2877, width: 240 }}
       >
         先筛选再优化更有效呦
@@ -356,15 +395,27 @@ export function ServiceContent() {
       <ArtLayer src="/figma/service/whale-win-2.svg" x={1079.140625} y={3527.037109375} w={22.91857147216797} h={11.975234985351562} />
       <ArtLayer src="/figma/service/card-deco-2596.svg" x={362.107421875} y={3607.85546875} w={12.31247329711914} h={21.853469848632812} />
 
+      <ArtLayer {...CARD_ART[0]} />
       <ArtLayer src="/figma/service/illu-1a.png" x={466.25} y={3569.72} w={48.1} h={52.86} />
       <ArtLayer src="/figma/service/illu-1b.png" x={526.93} y={3601.49} w={47.12} h={44.43} />
-      {CARD_ART.map((art) => (
+      {CARD_ART.slice(1).map((art) => (
         <ArtLayer key={art.src} {...art} />
+      ))}
+      {CARD_ARROWS.map(([x, y]) => (
+        <ArtLayer key={`${x}-${y}`} src="/figma/service/card-arrow.svg" x={x - 1.92} y={y - 1.67} w={50.21} h={51.25} />
+      ))}
+      {TITLE_PILLS.map(([x, y]) => (
+        <div
+          key={`${x}-${y}`}
+          aria-hidden
+          className="pointer-events-none absolute rounded-[17.443px] border-[2.052px] border-[#1960a7] bg-radio"
+          style={{ left: x, top: y, width: 189.8, height: 34.9 }}
+        />
       ))}
       {CARD_COPY.map((card) => (
         <div key={card.title}>
           <p
-            className="font-hand absolute text-center text-[20.521px] leading-[21px] text-ink"
+            className="font-hand absolute text-center text-[20.521px] leading-[21px] whitespace-nowrap text-white"
             style={{
               left: card.titleBox[0],
               top: card.titleBox[1],
@@ -408,10 +459,10 @@ export function ServiceContent() {
       <SvgMark src="/figma/service/about/logo-right.svg" x={812} y={4478} w={94.201} h={23.245} />
 
       <div
-        className="absolute w-[372px] text-[16px] leading-[1.6] font-medium"
+        className="absolute w-[372px] text-[16px] leading-[1.6] font-medium whitespace-nowrap"
         style={{ left: 357, top: 4522 }}
       >
-        <p>我们是一家喜欢「发现」的公司。</p>
+        <p>我们是一家喜欢<Underlined src="/figma/service/about/ul-1.svg" x={6.49} y={22.67} w={51.163} h={6.19}>「发现」</Underlined>的公司。</p>
         <p>
           发现有趣的人，
           <br />
@@ -432,18 +483,18 @@ export function ServiceContent() {
         <p>IPIFOUND 不只是一个品牌。</p>
         <p>它是一种保持好奇的方法。</p>
         <p>
-          Find something.
+          <Underlined src="/figma/service/about/ul-2.svg" x={-5.93} y={26.55} w={138.282} h={9.885}>Find something.</Underlined>
           <br />
-          Make something.
+          <Underlined src="/figma/service/about/ul-3.svg" x={-4.31} y={26.97} w={134.743} h={10.421}>Make something.</Underlined>
           <br />
-          Become something.
+          <Underlined src="/figma/service/about/ul-4.svg" x={-6.08} y={31.48} w={161.154} h={7.879}>Become something.</Underlined>
         </p>
       </div>
       <div
-        className="absolute w-[368px] text-[16px] leading-[1.6] font-medium"
+        className="absolute w-[368px] text-[16px] leading-[1.6] font-medium whitespace-nowrap"
         style={{ left: 809, top: 4522 }}
       >
-        <p>是一家让创意真正“属于你”的公司。</p>
+        <p>是一家让创意真正<Underlined src="/figma/service/about/ul-5.svg" x={6.26} y={22.11} w={66.981} h={7.063}>“属于你”</Underlined>的公司。</p>
         <p>我们相信，一个好名字、一套好设计、一个好想法，</p>
         <p>不应该只停留在“看起来不错”,</p>
         <p>更应该被确认、被保护，</p>
@@ -458,18 +509,9 @@ export function ServiceContent() {
         <p>让创意被看见，让品牌被记住，</p>
         <p>也让每一份认真创造的价值，都有清晰的归属。</p>
         <p className="h-[1.6em]" />
-        <p>设计负责让品牌发生，</p>
-        <p>我们负责让它真正属于你。</p>
+        <p><Underlined src="/figma/service/about/ul-6.svg" x={-2.67} y={27.41} w={157.381} h={7.9}>设计负责让品牌发生，</Underlined></p>
+        <p><Underlined src="/figma/service/about/ul-7.svg" x={-4.42} y={32.16} w={193.089} h={6.229}>我们负责让它真正属于你。</Underlined></p>
       </div>
-
-      {/* Underline SVGs include padding; place so stroke aligns to Figma content box */}
-      <SvgMark src="/figma/service/about/ul-1.svg" x={475.49} y={4544.67} w={51.163} h={6.19} />
-      <SvgMark src="/figma/service/about/ul-5.svg" x={943.26} y={4544.11} w={66.981} h={7.063} />
-      <SvgMark src="/figma/service/about/ul-2.svg" x={351.07} y={4932.55} w={138.282} h={9.885} />
-      <SvgMark src="/figma/service/about/ul-6.svg" x={806.33} y={4933.41} w={157.381} h={7.9} />
-      <SvgMark src="/figma/service/about/ul-3.svg" x={352.69} y={4958.57} w={134.743} h={10.421} />
-      <SvgMark src="/figma/service/about/ul-4.svg" x={350.92} y={4988.68} w={161.154} h={7.879} />
-      <SvgMark src="/figma/service/about/ul-7.svg" x={804.58} y={4963.76} w={193.089} h={6.229} />
 
       <ArtLayer src="/figma/service/mascot-about.png" x={859} y={5036} w={102.36} h={141.23} />
 

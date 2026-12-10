@@ -5,6 +5,7 @@ export function BackToListButton({ href }: { href: string }) {
   return (
     <Link
       href={href}
+      prefetch={false}
       aria-label="返回列表"
       className="sketch-button absolute top-[142px] left-[120px] z-30 inline-flex h-[48px] w-[136px] items-center justify-center"
     >

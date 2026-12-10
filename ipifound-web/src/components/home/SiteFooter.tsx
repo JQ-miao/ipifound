@@ -37,7 +37,7 @@ const COLUMNS = [
 
 export function SiteFooter() {
   return (
-    <footer className="relative h-[439px] overflow-hidden bg-footer text-white">
+    <footer className="relative h-[439px] overflow-hidden bg-footer text-white shadow-[0_0_0_100vmax_var(--footer)] [clip-path:inset(0_-100vmax)]">
       <img
         loading="lazy"
         decoding="async"
@@ -57,30 +57,6 @@ export function SiteFooter() {
         height={113.235}
         className="pointer-events-none absolute max-w-none"
         style={{ left: 1190.61, top: 275.383 }}
-      />
-      <img
-        loading="lazy"
-        decoding="async"
-        src={asset("/figma/footer/mascot-a.svg")}
-        alt=""
-        width={60}
-        height={42.555}
-        className="pointer-events-none absolute max-w-none"
-        style={{ left: 582.37, top: 351 }}
-      />
-      <img
-        loading="lazy"
-        decoding="async"
-        src={asset("/figma/footer/mascot-b.svg")}
-        alt=""
-        width={49.702}
-        height={33.738}
-        className="pointer-events-none absolute max-w-none"
-        style={{
-          left: 527.38,
-          top: 358.28,
-          transform: "rotate(-4.71deg)",
-        }}
       />
 
       <div className="relative flex items-start gap-[354px] px-[124px] pt-[60px]">
@@ -129,8 +105,29 @@ export function SiteFooter() {
             </div>
           </div>
 
-          <p className="text-[16px] leading-[1.5] whitespace-pre">
+          <p className="relative text-[16px] leading-[1.5] whitespace-pre">
             ©2026  iPiFound &amp; kuntuzhiquan. All rights reserved
+            {/* Offsets from the copyright line in Figma 201:9953. */}
+            <img
+              loading="lazy"
+              decoding="async"
+              src={asset("/figma/footer/mascot-a.svg")}
+              alt=""
+              width={60}
+              height={42.555}
+              className="pointer-events-none absolute max-w-none"
+              style={{ left: 458.37, top: -16 }}
+            />
+            <img
+              loading="lazy"
+              decoding="async"
+              src={asset("/figma/footer/mascot-b.svg")}
+              alt=""
+              width={49.702}
+              height={33.738}
+              className="pointer-events-none absolute max-w-none"
+              style={{ left: 403.38, top: -8.72, transform: "rotate(-4.71deg)" }}
+            />
           </p>
         </div>
 
@@ -147,7 +144,7 @@ export function SiteFooter() {
               <ul className="mt-4 text-[15px] leading-[1.8] font-medium">
                 {column.links.map((footerLink) => (
                   <li key={`${column.title}-${footerLink.label}`}>
-                    <Link href={footerLink.href} prefetch={false} className="hover:text-lucky-yellow">
+                    <Link href={footerLink.href} prefetch={false} className="transition-colors hover:text-lucky-yellow active:text-radio">
                       {footerLink.label}
                     </Link>
                   </li>

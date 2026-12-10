@@ -698,14 +698,11 @@
           },
           {
             "tag": "div",
-            "className": "-translate-x-1/2 absolute bottom-[33.24%] flex items-center justify-center left-[calc(50%-509.06px)] top-[63.37%]",
-            "style": {
-              "containerType": "size"
-            },
+            "className": "absolute top-[2220px] left-[200px] flex -translate-x-1/2 -translate-y-1/2 items-center justify-center",
             "children": [
               {
                 "tag": "div",
-                "className": "flex-none h-[hypot(7.65518cqw,60.7513cqh)] rotate-[-13.03deg] w-[hypot(92.3448cqw,-39.2487cqh)]",
+                "className": "flex-none rotate-[-13.03deg]",
                 "children": [
                   {
                     "tag": "div",

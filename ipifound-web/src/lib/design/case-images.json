@@ -1,0 +1,562 @@
+{
+  "pages": {
+    "antclump-01": [
+      {
+        "src": "/optimized/cases/antclump-01/0.webp",
+        "src2x": "/optimized/cases/antclump-01/0@2x.webp",
+        "edge": "/optimized/cases/antclump-01/0-edge.webp",
+        "height": 800
+      },
+      {
+        "src": "/optimized/cases/antclump-01/1.webp",
+        "src2x": "/optimized/cases/antclump-01/1@2x.webp",
+        "edge": "/optimized/cases/antclump-01/1-edge.webp",
+        "height": 800
+      },
+      {
+        "src": "/optimized/cases/antclump-01/2.webp",
+        "src2x": "/optimized/cases/antclump-01/2@2x.webp",
+        "edge": "/optimized/cases/antclump-01/2-edge.webp",
+        "height": 800
+      },
+      {
+        "src": "/optimized/cases/antclump-01/3.webp",
+        "src2x": "/optimized/cases/antclump-01/3@2x.webp",
+        "edge": "/optimized/cases/antclump-01/3-edge.webp",
+        "height": 800
+      },
+      {
+        "src": "/optimized/cases/antclump-01/4.webp",
+        "src2x": "/optimized/cases/antclump-01/4@2x.webp",
+        "edge": "/optimized/cases/antclump-01/4-edge.webp",
+        "height": 800
+      },
+      {
+        "src": "/optimized/cases/antclump-01/5.webp",
+        "src2x": "/optimized/cases/antclump-01/5@2x.webp",
+        "edge": "/optimized/cases/antclump-01/5-edge.webp",
+        "height": 800
+      },
+      {
+        "src": "/optimized/cases/antclump-01/6.webp",
+        "src2x": "/optimized/cases/antclump-01/6@2x.webp",
+        "edge": "/optimized/cases/antclump-01/6-edge.webp",
+        "height": 558
+      }
+    ],
+    "antclump-02": [
+      {
+        "src": "/optimized/cases/antclump-02/0.webp",
+        "src2x": "/optimized/cases/antclump-02/0@2x.webp",
+        "edge": "/optimized/cases/antclump-02/0-edge.webp",
+        "height": 800
+      },
+      {
+        "src": "/optimized/cases/antclump-02/1.webp",
+        "src2x": "/optimized/cases/antclump-02/1@2x.webp",
+        "edge": "/optimized/cases/antclump-02/1-edge.webp",
+        "height": 800
+      },
+      {
+        "src": "/optimized/cases/antclump-02/2.webp",
+        "src2x": "/optimized/cases/antclump-02/2@2x.webp",
+        "edge": "/optimized/cases/antclump-02/2-edge.webp",
+        "height": 800
+      },
+      {
+        "src": "/optimized/cases/antclump-02/3.webp",
+        "src2x": "/optimized/cases/antclump-02/3@2x.webp",
+        "edge": "/optimized/cases/antclump-02/3-edge.webp",
+        "height": 800
+      },
+      {
+        "src": "/optimized/cases/antclump-02/4.webp",
+        "src2x": "/optimized/cases/antclump-02/4@2x.webp",
+        "edge": "/optimized/cases/antclump-02/4-edge.webp",
+        "height": 800
+      },
+      {
+        "src": "/optimized/cases/antclump-02/5.webp",
+        "src2x": "/optimized/cases/antclump-02/5@2x.webp",
+        "edge": "/optimized/cases/antclump-02/5-edge.webp",
+        "height": 800
+      },
+      {
+        "src": "/optimized/cases/antclump-02/6.webp",
+        "src2x": "/optimized/cases/antclump-02/6@2x.webp",
+        "edge": "/optimized/cases/antclump-02/6-edge.webp",
+        "height": 688
+      }
+    ],
+    "avris": [
+      {
+        "src": "/optimized/cases/avris/0.webp",
+        "src2x": "/optimized/cases/avris/0@2x.webp",
+        "edge": "/optimized/cases/avris/0-edge.webp",
+        "height": 800
+      },
+      {
+        "src": "/optimized/cases/avris/1.webp",
+        "src2x": "/optimized/cases/avris/1@2x.webp",
+        "edge": "/optimized/cases/avris/1-edge.webp",
+        "height": 800
+      },
+      {
+        "src": "/optimized/cases/avris/2.webp",
+        "src2x": "/optimized/cases/avris/2@2x.webp",
+        "edge": "/optimized/cases/avris/2-edge.webp",
+        "height": 800
+      },
+      {
+        "src": "/optimized/cases/avris/3.webp",
+        "src2x": "/optimized/cases/avris/3@2x.webp",
+        "edge": "/optimized/cases/avris/3-edge.webp",
+        "height": 800
+      },
+      {
+        "src": "/optimized/cases/avris/4.webp",
+        "src2x": "/optimized/cases/avris/4@2x.webp",
+        "edge": "/optimized/cases/avris/4-edge.webp",
+        "height": 800
+      },
+      {
+        "src": "/optimized/cases/avris/5.webp",
+        "src2x": "/optimized/cases/avris/5@2x.webp",
+        "edge": "/optimized/cases/avris/5-edge.webp",
+        "height": 800
+      },
+      {
+        "src": "/optimized/cases/avris/6.webp",
+        "src2x": "/optimized/cases/avris/6@2x.webp",
+        "edge": "/optimized/cases/avris/6-edge.webp",
+        "height": 688
+      }
+    ],
+    "feifei": [
+      {
+        "src": "/optimized/cases/feifei/0.webp",
+        "src2x": "/optimized/cases/feifei/0@2x.webp",
+        "edge": "/optimized/cases/feifei/0-edge.webp",
+        "height": 800
+      },
+      {
+        "src": "/optimized/cases/feifei/1.webp",
+        "src2x": "/optimized/cases/feifei/1@2x.webp",
+        "edge": "/optimized/cases/feifei/1-edge.webp",
+        "height": 800
+      },
+      {
+        "src": "/optimized/cases/feifei/2.webp",
+        "src2x": "/optimized/cases/feifei/2@2x.webp",
+        "edge": "/optimized/cases/feifei/2-edge.webp",
+        "height": 800
+      },
+      {
+        "src": "/optimized/cases/feifei/3.webp",
+        "src2x": "/optimized/cases/feifei/3@2x.webp",
+        "edge": "/optimized/cases/feifei/3-edge.webp",
+        "height": 800
+      },
+      {
+        "src": "/optimized/cases/feifei/4.webp",
+        "src2x": "/optimized/cases/feifei/4@2x.webp",
+        "edge": "/optimized/cases/feifei/4-edge.webp",
+        "height": 800
+      },
+      {
+        "src": "/optimized/cases/feifei/5.webp",
+        "src2x": "/optimized/cases/feifei/5@2x.webp",
+        "edge": "/optimized/cases/feifei/5-edge.webp",
+        "height": 800
+      },
+      {
+        "src": "/optimized/cases/feifei/6.webp",
+        "src2x": "/optimized/cases/feifei/6@2x.webp",
+        "edge": "/optimized/cases/feifei/6-edge.webp",
+        "height": 688
+      }
+    ],
+    "lantucloud": [
+      {
+        "src": "/optimized/cases/lantucloud/0.webp",
+        "src2x": "/optimized/cases/lantucloud/0@2x.webp",
+        "edge": "/optimized/cases/lantucloud/0-edge.webp",
+        "height": 800
+      },
+      {
+        "src": "/optimized/cases/lantucloud/1.webp",
+        "src2x": "/optimized/cases/lantucloud/1@2x.webp",
+        "edge": "/optimized/cases/lantucloud/1-edge.webp",
+        "height": 800
+      },
+      {
+        "src": "/optimized/cases/lantucloud/2.webp",
+        "src2x": "/optimized/cases/lantucloud/2@2x.webp",
+        "edge": "/optimized/cases/lantucloud/2-edge.webp",
+        "height": 800
+      },
+      {
+        "src": "/optimized/cases/lantucloud/3.webp",
+        "src2x": "/optimized/cases/lantucloud/3@2x.webp",
+        "edge": "/optimized/cases/lantucloud/3-edge.webp",
+        "height": 800
+      },
+      {
+        "src": "/optimized/cases/lantucloud/4.webp",
+        "src2x": "/optimized/cases/lantucloud/4@2x.webp",
+        "edge": "/optimized/cases/lantucloud/4-edge.webp",
+        "height": 800
+      },
+      {
+        "src": "/optimized/cases/lantucloud/5.webp",
+        "src2x": "/optimized/cases/lantucloud/5@2x.webp",
+        "edge": "/optimized/cases/lantucloud/5-edge.webp",
+        "height": 800
+      },
+      {
+        "src": "/optimized/cases/lantucloud/6.webp",
+        "src2x": "/optimized/cases/lantucloud/6@2x.webp",
+        "edge": "/optimized/cases/lantucloud/6-edge.webp",
+        "height": 263
+      }
+    ],
+    "mipom": [
+      {
+        "src": "/optimized/cases/mipom/0.webp",
+        "src2x": "/optimized/cases/mipom/0@2x.webp",
+        "edge": "/optimized/cases/mipom/0-edge.webp",
+        "height": 800
+      },
+      {
+        "src": "/optimized/cases/mipom/1.webp",
+        "src2x": "/optimized/cases/mipom/1@2x.webp",
+        "edge": "/optimized/cases/mipom/1-edge.webp",
+        "height": 800
+      },
+      {
+        "src": "/optimized/cases/mipom/2.webp",
+        "src2x": "/optimized/cases/mipom/2@2x.webp",
+        "edge": "/optimized/cases/mipom/2-edge.webp",
+        "height": 800
+      },
+      {
+        "src": "/optimized/cases/mipom/3.webp",
+        "src2x": "/optimized/cases/mipom/3@2x.webp",
+        "edge": "/optimized/cases/mipom/3-edge.webp",
+        "height": 800
+      },
+      {
+        "src": "/optimized/cases/mipom/4.webp",
+        "src2x": "/optimized/cases/mipom/4@2x.webp",
+        "edge": "/optimized/cases/mipom/4-edge.webp",
+        "height": 800
+      },
+      {
+        "src": "/optimized/cases/mipom/5.webp",
+        "src2x": "/optimized/cases/mipom/5@2x.webp",
+        "edge": "/optimized/cases/mipom/5-edge.webp",
+        "height": 800
+      },
+      {
+        "src": "/optimized/cases/mipom/6.webp",
+        "src2x": "/optimized/cases/mipom/6@2x.webp",
+        "edge": "/optimized/cases/mipom/6-edge.webp",
+        "height": 558
+      }
+    ],
+    "omoda": [
+      {
+        "src": "/optimized/cases/omoda/0.webp",
+        "src2x": "/optimized/cases/omoda/0@2x.webp",
+        "edge": "/optimized/cases/omoda/0-edge.webp",
+        "height": 800
+      },
+      {
+        "src": "/optimized/cases/omoda/1.webp",
+        "src2x": "/optimized/cases/omoda/1@2x.webp",
+        "edge": "/optimized/cases/omoda/1-edge.webp",
+        "height": 800
+      },
+      {
+        "src": "/optimized/cases/omoda/2.webp",
+        "src2x": "/optimized/cases/omoda/2@2x.webp",
+        "edge": "/optimized/cases/omoda/2-edge.webp",
+        "height": 800
+      },
+      {
+        "src": "/optimized/cases/omoda/3.webp",
+        "src2x": "/optimized/cases/omoda/3@2x.webp",
+        "edge": "/optimized/cases/omoda/3-edge.webp",
+        "height": 800
+      },
+      {
+        "src": "/optimized/cases/omoda/4.webp",
+        "src2x": "/optimized/cases/omoda/4@2x.webp",
+        "edge": "/optimized/cases/omoda/4-edge.webp",
+        "height": 800
+      },
+      {
+        "src": "/optimized/cases/omoda/5.webp",
+        "src2x": "/optimized/cases/omoda/5@2x.webp",
+        "edge": "/optimized/cases/omoda/5-edge.webp",
+        "height": 800
+      },
+      {
+        "src": "/optimized/cases/omoda/6.webp",
+        "src2x": "/optimized/cases/omoda/6@2x.webp",
+        "edge": "/optimized/cases/omoda/6-edge.webp",
+        "height": 708
+      }
+    ],
+    "shenmacloud": [
+      {
+        "src": "/optimized/cases/shenmacloud/0.webp",
+        "src2x": "/optimized/cases/shenmacloud/0@2x.webp",
+        "edge": "/optimized/cases/shenmacloud/0-edge.webp",
+        "height": 800
+      },
+      {
+        "src": "/optimized/cases/shenmacloud/1.webp",
+        "src2x": "/optimized/cases/shenmacloud/1@2x.webp",
+        "edge": "/optimized/cases/shenmacloud/1-edge.webp",
+        "height": 800
+      },
+      {
+        "src": "/optimized/cases/shenmacloud/2.webp",
+        "src2x": "/optimized/cases/shenmacloud/2@2x.webp",
+        "edge": "/optimized/cases/shenmacloud/2-edge.webp",
+        "height": 800
+      },
+      {
+        "src": "/optimized/cases/shenmacloud/3.webp",
+        "src2x": "/optimized/cases/shenmacloud/3@2x.webp",
+        "edge": "/optimized/cases/shenmacloud/3-edge.webp",
+        "height": 800
+      },
+      {
+        "src": "/optimized/cases/shenmacloud/4.webp",
+        "src2x": "/optimized/cases/shenmacloud/4@2x.webp",
+        "edge": "/optimized/cases/shenmacloud/4-edge.webp",
+        "height": 800
+      },
+      {
+        "src": "/optimized/cases/shenmacloud/5.webp",
+        "src2x": "/optimized/cases/shenmacloud/5@2x.webp",
+        "edge": "/optimized/cases/shenmacloud/5-edge.webp",
+        "height": 800
+      },
+      {
+        "src": "/optimized/cases/shenmacloud/6.webp",
+        "src2x": "/optimized/cases/shenmacloud/6@2x.webp",
+        "edge": "/optimized/cases/shenmacloud/6-edge.webp",
+        "height": 708
+      }
+    ],
+    "visioncareer": [
+      {
+        "src": "/optimized/cases/visioncareer/0.webp",
+        "src2x": "/optimized/cases/visioncareer/0@2x.webp",
+        "edge": "/optimized/cases/visioncareer/0-edge.webp",
+        "height": 800
+      },
+      {
+        "src": "/optimized/cases/visioncareer/1.webp",
+        "src2x": "/optimized/cases/visioncareer/1@2x.webp",
+        "edge": "/optimized/cases/visioncareer/1-edge.webp",
+        "height": 800
+      },
+      {
+        "src": "/optimized/cases/visioncareer/2.webp",
+        "src2x": "/optimized/cases/visioncareer/2@2x.webp",
+        "edge": "/optimized/cases/visioncareer/2-edge.webp",
+        "height": 800
+      },
+      {
+        "src": "/optimized/cases/visioncareer/3.webp",
+        "src2x": "/optimized/cases/visioncareer/3@2x.webp",
+        "edge": "/optimized/cases/visioncareer/3-edge.webp",
+        "height": 800
+      },
+      {
+        "src": "/optimized/cases/visioncareer/4.webp",
+        "src2x": "/optimized/cases/visioncareer/4@2x.webp",
+        "edge": "/optimized/cases/visioncareer/4-edge.webp",
+        "height": 800
+      },
+      {
+        "src": "/optimized/cases/visioncareer/5.webp",
+        "src2x": "/optimized/cases/visioncareer/5@2x.webp",
+        "edge": "/optimized/cases/visioncareer/5-edge.webp",
+        "height": 800
+      },
+      {
+        "src": "/optimized/cases/visioncareer/6.webp",
+        "src2x": "/optimized/cases/visioncareer/6@2x.webp",
+        "edge": "/optimized/cases/visioncareer/6-edge.webp",
+        "height": 738
+      }
+    ],
+    "wendang": [
+      {
+        "src": "/optimized/cases/wendang/0.webp",
+        "src2x": "/optimized/cases/wendang/0@2x.webp",
+        "edge": "/optimized/cases/wendang/0-edge.webp",
+        "height": 800
+      },
+      {
+        "src": "/optimized/cases/wendang/1.webp",
+        "src2x": "/optimized/cases/wendang/1@2x.webp",
+        "edge": "/optimized/cases/wendang/1-edge.webp",
+        "height": 800
+      },
+      {
+        "src": "/optimized/cases/wendang/2.webp",
+        "src2x": "/optimized/cases/wendang/2@2x.webp",
+        "edge": "/optimized/cases/wendang/2-edge.webp",
+        "height": 800
+      },
+      {
+        "src": "/optimized/cases/wendang/3.webp",
+        "src2x": "/optimized/cases/wendang/3@2x.webp",
+        "edge": "/optimized/cases/wendang/3-edge.webp",
+        "height": 800
+      },
+      {
+        "src": "/optimized/cases/wendang/4.webp",
+        "src2x": "/optimized/cases/wendang/4@2x.webp",
+        "edge": "/optimized/cases/wendang/4-edge.webp",
+        "height": 800
+      },
+      {
+        "src": "/optimized/cases/wendang/5.webp",
+        "src2x": "/optimized/cases/wendang/5@2x.webp",
+        "edge": "/optimized/cases/wendang/5-edge.webp",
+        "height": 800
+      },
+      {
+        "src": "/optimized/cases/wendang/6.webp",
+        "src2x": "/optimized/cases/wendang/6@2x.webp",
+        "edge": "/optimized/cases/wendang/6-edge.webp",
+        "height": 558
+      }
+    ],
+    "zhamao": [
+      {
+        "src": "/optimized/cases/zhamao/0.webp",
+        "src2x": "/optimized/cases/zhamao/0@2x.webp",
+        "edge": "/optimized/cases/zhamao/0-edge.webp",
+        "height": 800
+      },
+      {
+        "src": "/optimized/cases/zhamao/1.webp",
+        "src2x": "/optimized/cases/zhamao/1@2x.webp",
+        "edge": "/optimized/cases/zhamao/1-edge.webp",
+        "height": 800
+      },
+      {
+        "src": "/optimized/cases/zhamao/2.webp",
+        "src2x": "/optimized/cases/zhamao/2@2x.webp",
+        "edge": "/optimized/cases/zhamao/2-edge.webp",
+        "height": 800
+      },
+      {
+        "src": "/optimized/cases/zhamao/3.webp",
+        "src2x": "/optimized/cases/zhamao/3@2x.webp",
+        "edge": "/optimized/cases/zhamao/3-edge.webp",
+        "height": 800
+      },
+      {
+        "src": "/optimized/cases/zhamao/4.webp",
+        "src2x": "/optimized/cases/zhamao/4@2x.webp",
+        "edge": "/optimized/cases/zhamao/4-edge.webp",
+        "height": 800
+      },
+      {
+        "src": "/optimized/cases/zhamao/5.webp",
+        "src2x": "/optimized/cases/zhamao/5@2x.webp",
+        "edge": "/optimized/cases/zhamao/5-edge.webp",
+        "height": 800
+      },
+      {
+        "src": "/optimized/cases/zhamao/6.webp",
+        "src2x": "/optimized/cases/zhamao/6@2x.webp",
+        "edge": "/optimized/cases/zhamao/6-edge.webp",
+        "height": 558
+      }
+    ],
+    "zhufangwang": [
+      {
+        "src": "/optimized/cases/zhufangwang/0.webp",
+        "src2x": "/optimized/cases/zhufangwang/0@2x.webp",
+        "edge": "/optimized/cases/zhufangwang/0-edge.webp",
+        "height": 800
+      },
+      {
+        "src": "/optimized/cases/zhufangwang/1.webp",
+        "src2x": "/optimized/cases/zhufangwang/1@2x.webp",
+        "edge": "/optimized/cases/zhufangwang/1-edge.webp",
+        "height": 800
+      },
+      {
+        "src": "/optimized/cases/zhufangwang/2.webp",
+        "src2x": "/optimized/cases/zhufangwang/2@2x.webp",
+        "edge": "/optimized/cases/zhufangwang/2-edge.webp",
+        "height": 800
+      },
+      {
+        "src": "/optimized/cases/zhufangwang/3.webp",
+        "src2x": "/optimized/cases/zhufangwang/3@2x.webp",
+        "edge": "/optimized/cases/zhufangwang/3-edge.webp",
+        "height": 800
+      },
+      {
+        "src": "/optimized/cases/zhufangwang/4.webp",
+        "src2x": "/optimized/cases/zhufangwang/4@2x.webp",
+        "edge": "/optimized/cases/zhufangwang/4-edge.webp",
+        "height": 800
+      },
+      {
+        "src": "/optimized/cases/zhufangwang/5.webp",
+        "src2x": "/optimized/cases/zhufangwang/5@2x.webp",
+        "edge": "/optimized/cases/zhufangwang/5-edge.webp",
+        "height": 800
+      },
+      {
+        "src": "/optimized/cases/zhufangwang/6.webp",
+        "src2x": "/optimized/cases/zhufangwang/6@2x.webp",
+        "edge": "/optimized/cases/zhufangwang/6-edge.webp",
+        "height": 688
+      }
+    ]
+  },
+  "assets": {
+    "/design/project-cases/kugou-tom/details-blue.svg": "/optimized/cases/kugou-tom/details-blue.webp",
+    "/design/project-cases/kugou-tom/details-fence.svg": "/optimized/cases/kugou-tom/details-fence.webp",
+    "/design/project-cases/kugou-tom/details-seagull-a.svg": "/optimized/cases/kugou-tom/details-seagull-a.webp",
+    "/design/project-cases/kugou-tom/details-seagull-b.svg": "/optimized/cases/kugou-tom/details-seagull-b.webp",
+    "/design/project-cases/kugou-tom/details-yellow.svg": "/optimized/cases/kugou-tom/details-yellow.webp",
+    "/design/project-cases/kugou-tom/doodle-bike.svg": "/optimized/cases/kugou-tom/doodle-bike.webp",
+    "/design/project-cases/kugou-tom/doodle-fence.svg": "/optimized/cases/kugou-tom/doodle-fence.webp",
+    "/design/project-cases/kugou-tom/doodle-seagull-1.svg": "/optimized/cases/kugou-tom/doodle-seagull-1.webp",
+    "/design/project-cases/kugou-tom/doodle-seagull-2.svg": "/optimized/cases/kugou-tom/doodle-seagull-2.webp",
+    "/design/project-cases/kugou-tom/doodle-seagull-3.svg": "/optimized/cases/kugou-tom/doodle-seagull-3.webp",
+    "/design/project-cases/kugou-tom/feature-fan.svg": "/optimized/cases/kugou-tom/feature-fan.webp",
+    "/design/project-cases/kugou-tom/feature-kun.svg": "/optimized/cases/kugou-tom/feature-kun.webp",
+    "/design/project-cases/kugou-tom/feature-plant.svg": "/optimized/cases/kugou-tom/feature-plant.webp",
+    "/design/project-cases/kugou-tom/feature-yellow-guy.svg": "/optimized/cases/kugou-tom/feature-yellow-guy.webp",
+    "/design/project-cases/kugou-tom/gallery-0.png": "/optimized/cases/kugou-tom/gallery-0.webp",
+    "/design/project-cases/kugou-tom/gallery-1.png": "/optimized/cases/kugou-tom/gallery-1.webp",
+    "/design/project-cases/kugou-tom/gallery-2.png": "/optimized/cases/kugou-tom/gallery-2.webp",
+    "/design/project-cases/kugou-tom/gallery-3.png": "/optimized/cases/kugou-tom/gallery-3.webp",
+    "/design/project-cases/kugou-tom/gallery-4.png": "/optimized/cases/kugou-tom/gallery-4.webp",
+    "/design/project-cases/kugou-tom/hero.png": "/optimized/cases/kugou-tom/hero.webp",
+    "/design/project-cases/kugou-tom/portrait-frame.png": "/optimized/cases/kugou-tom/portrait-frame.webp",
+    "/design/project-cases/kugou-tom/portrait.png": "/optimized/cases/kugou-tom/portrait.webp",
+    "/design/project-cases/kugou-tom/skin-strip-a.png": "/optimized/cases/kugou-tom/skin-strip-a.webp",
+    "/design/project-cases/kugou-tom/skin-strip-b.png": "/optimized/cases/kugou-tom/skin-strip-b.webp",
+    "/design/project-cases/kugou-tom/title-logo.png": "/optimized/cases/kugou-tom/title-logo.webp",
+    "/design/project-cases/kugou-tom/title-underline.svg": "/optimized/cases/kugou-tom/title-underline.webp",
+    "/design/project-cases/shared/feature-card-b.svg": "/optimized/cases/shared/feature-card-b.webp",
+    "/design/project-cases/shared/feature-card.svg": "/optimized/cases/shared/feature-card.webp"
+  }
+}

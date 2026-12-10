@@ -40,19 +40,6 @@ export type ProjectCaseStructuredAssets = {
   };
 };
 
-/** Absolute positions for HTML text overlays on artwork page.png. */
-export type CaseTextLayout = {
-  heroCardY: number;
-  introY: number;
-  creditY: number;
-  conceptTitleY: number;
-  conceptBodyY: number;
-  featureCardAY: number;
-  featureCardBY: number;
-  detailsTitleY: number;
-  detailsBodyY: number;
-};
-
 type ProjectCaseBase = {
   slug: string;
   category: ProjectCategoryId;
@@ -73,17 +60,14 @@ export type ProjectCaseStructured = ProjectCaseBase & {
 };
 
 /**
- * Full-frame Figma artwork with HTML text overlays for copy regions
- * (hero card / intro / concept / feature cards / details).
+ * Full-frame Figma artwork (public/design/project-cases/<slug>/page.png), delivered as
+ * WebP tiles by scripts/optimize-case-pages.mjs; copy is exposed as accessible text.
  */
 export type ProjectCaseArtwork = ProjectCaseBase & {
   mode: "artwork";
-  pageImage: string;
   contentHeight: number;
-  frameHeight: number;
   featureCardA: CaseFeatureCard;
   featureCardB: CaseFeatureCard;
-  layout: CaseTextLayout;
 };
 
 export type ProjectCase = ProjectCaseStructured | ProjectCaseArtwork;
@@ -189,20 +173,7 @@ export const projectCases: ProjectCase[] = [
       title: "低多边形几何重构",
       body: "以几何切面解构自然形态，通过精确的线面关系塑造立体层次，将理性秩序与生物生命力融合，呈现独特的现代科技美学。",
     },
-    pageImage: "/design/project-cases/visioncareer/page.png",
     contentHeight: 4687,
-    frameHeight: 5538,
-    layout: {
-      heroCardY: 498,
-      introY: 939,
-      creditY: 1470,
-      conceptTitleY: 1957,
-      conceptBodyY: 1972,
-      featureCardAY: 2214,
-      featureCardBY: 2519,
-      detailsTitleY: 3049,
-      detailsBodyY: 3053,
-    },
   },
   {
     mode: "artwork",
@@ -234,20 +205,7 @@ export const projectCases: ProjectCase[] = [
       title: "双生-理性与自然融合",
       body: "标志以圆弧推演自然形态，字标以方格控制笔画，两种几何语言彼此呼应，建立统一识别。",
     },
-    pageImage: "/design/project-cases/antclump-01/page.png",
     contentHeight: 4507,
-    frameHeight: 5358,
-    layout: {
-      heroCardY: 498,
-      introY: 939,
-      creditY: 1302,
-      conceptTitleY: 1777,
-      conceptBodyY: 1792,
-      featureCardAY: 2034,
-      featureCardBY: 2339,
-      detailsTitleY: 2869,
-      detailsBodyY: 2873,
-    },
   },
   {
     mode: "artwork",
@@ -281,20 +239,7 @@ export const projectCases: ProjectCase[] = [
       title: "一体双义的成长图腾",
       body: "羽饰象征探索与结伴，嫩叶象征知识萌发；同一图形同时回应自习课堂与儿童教育旅行。",
     },
-    pageImage: "/design/project-cases/antclump-02/page.png",
     contentHeight: 4637,
-    frameHeight: 5488,
-    layout: {
-      heroCardY: 498,
-      introY: 939,
-      creditY: 1398,
-      conceptTitleY: 1837,
-      conceptBodyY: 1852,
-      featureCardAY: 2094,
-      featureCardBY: 2399,
-      detailsTitleY: 2919,
-      detailsBodyY: 2923,
-    },
   },
   {
     mode: "artwork",
@@ -325,20 +270,7 @@ export const projectCases: ProjectCase[] = [
       title: "架构逻辑可视化",
       body: "“一头多须” 对应 “母系统 + 子系统” 架构，视觉结构即产品逻辑，兼具识别性与诠释力，降低认知成本。",
     },
-    pageImage: "/design/project-cases/lantucloud/page.png",
     contentHeight: 4212,
-    frameHeight: 5063,
-    layout: {
-      heroCardY: 498,
-      introY: 939,
-      creditY: 1230,
-      conceptTitleY: 1697,
-      conceptBodyY: 1712,
-      featureCardAY: 1916,
-      featureCardBY: 2221,
-      detailsTitleY: 2691,
-      detailsBodyY: 2695,
-    },
   },
   {
     mode: "artwork",
@@ -371,20 +303,7 @@ export const projectCases: ProjectCase[] = [
       title: "耳窝变色反馈",
       body: "九宫格演绎选择困难，棋局分出胜负时耳窝随之变色，让“终于决定了”成为可识别的瞬间。",
     },
-    pageImage: "/design/project-cases/wendang/page.png",
     contentHeight: 4507,
-    frameHeight: 5358,
-    layout: {
-      heroCardY: 498,
-      introY: 939,
-      creditY: 1350,
-      conceptTitleY: 1777,
-      conceptBodyY: 1792,
-      featureCardAY: 2034,
-      featureCardBY: 2339,
-      detailsTitleY: 2869,
-      detailsBodyY: 2873,
-    },
   },
   {
     mode: "artwork",
@@ -415,20 +334,7 @@ export const projectCases: ProjectCase[] = [
       title: "情绪触角会说话",
       body: "不依赖复杂动作，PO头顶触角随情绪变化，与眼神和嘴型共同构成可被瞬间读懂的情绪信号。",
     },
-    pageImage: "/design/project-cases/mipom/page.png",
     contentHeight: 4507,
-    frameHeight: 5358,
-    layout: {
-      heroCardY: 498,
-      introY: 939,
-      creditY: 1350,
-      conceptTitleY: 1777,
-      conceptBodyY: 1792,
-      featureCardAY: 2034,
-      featureCardBY: 2339,
-      detailsTitleY: 2869,
-      detailsBodyY: 2873,
-    },
   },
   {
     mode: "artwork",
@@ -460,20 +366,7 @@ export const projectCases: ProjectCase[] = [
       title: "拽脸软心的双面性格",
       body: "不改变角色骨架，只用眼神、嘴角和怪兽帽、墨镜等装扮，呈现毒舌外表与柔软内心的反差。",
     },
-    pageImage: "/design/project-cases/zhamao/page.png",
     contentHeight: 4507,
-    frameHeight: 5358,
-    layout: {
-      heroCardY: 478,
-      introY: 939,
-      creditY: 1350,
-      conceptTitleY: 1777,
-      conceptBodyY: 1792,
-      featureCardAY: 2034,
-      featureCardBY: 2339,
-      detailsTitleY: 2869,
-      detailsBodyY: 2873,
-    },
   },
   {
     mode: "artwork",
@@ -507,20 +400,7 @@ export const projectCases: ProjectCase[] = [
       title: "栅格与沉浸式阅读引导",
       body: "以十二列栅格组织复杂业务，结合横向与F形阅读动线，让深度信息清楚、有序、易于探索。",
     },
-    pageImage: "/design/project-cases/avris/page.png",
     contentHeight: 4637,
-    frameHeight: 5488,
-    layout: {
-      heroCardY: 498,
-      introY: 939,
-      creditY: 1398,
-      conceptTitleY: 1899,
-      conceptBodyY: 1914,
-      featureCardAY: 2156,
-      featureCardBY: 2461,
-      detailsTitleY: 2989,
-      detailsBodyY: 2993,
-    },
   },
   {
     mode: "artwork",
@@ -553,20 +433,7 @@ export const projectCases: ProjectCase[] = [
       title: "三维插画视觉风格",
       body: "按设备重排信息优先级，兼顾深度浏览与快速决策。功能图标与三维插画保持轻盈而克制，避免喧宾夺主。保持专业性与可读性之间的平衡。",
     },
-    pageImage: "/design/project-cases/shenmacloud/page.png",
     contentHeight: 4657,
-    frameHeight: 5508,
-    layout: {
-      heroCardY: 498,
-      introY: 939,
-      creditY: 1398,
-      conceptTitleY: 1899,
-      conceptBodyY: 1914,
-      featureCardAY: 2156,
-      featureCardBY: 2461,
-      detailsTitleY: 2989,
-      detailsBodyY: 2993,
-    },
   },
   {
     mode: "artwork",
@@ -600,20 +467,7 @@ export const projectCases: ProjectCase[] = [
       title: "多视角热点可视化交互",
       body: "以整车三维模型为交互载体，通过车身热点触发视角智能切换与技术细节展示，将核心科技转化为直观、可探索的产品体验。",
     },
-    pageImage: "/design/project-cases/omoda/page.png",
     contentHeight: 4657,
-    frameHeight: 5508,
-    layout: {
-      heroCardY: 498,
-      introY: 939,
-      creditY: 1422,
-      conceptTitleY: 1899,
-      conceptBodyY: 1914,
-      featureCardAY: 2176,
-      featureCardBY: 2481,
-      detailsTitleY: 2989,
-      detailsBodyY: 2993,
-    },
   },
   {
     mode: "artwork",
@@ -645,20 +499,7 @@ export const projectCases: ProjectCase[] = [
       title: "流程重构可视化交互体系",
       body: "基于用户竞拍决策路径，重构业务流程与信息层级，通过动态状态、竞拍时间轴及实时排名反馈，实现复杂租赁业务的可视化与高效交互。",
     },
-    pageImage: "/design/project-cases/zhufangwang/page.png",
     contentHeight: 4637,
-    frameHeight: 5488,
-    layout: {
-      heroCardY: 498,
-      introY: 939,
-      creditY: 1398,
-      conceptTitleY: 1899,
-      conceptBodyY: 1914,
-      featureCardAY: 2156,
-      featureCardBY: 2461,
-      detailsTitleY: 2989,
-      detailsBodyY: 2993,
-    },
   },
   {
     mode: "artwork",
@@ -691,20 +532,7 @@ export const projectCases: ProjectCase[] = [
       title: "全链路购物交互体验",
       body: "串联商品详情、购物车与地图配送，让关键状态清晰可见、操作连贯。",
     },
-    pageImage: "/design/project-cases/feifei/page.png",
     contentHeight: 4637,
-    frameHeight: 5488,
-    layout: {
-      heroCardY: 488,
-      introY: 939,
-      creditY: 1428,
-      conceptTitleY: 1899,
-      conceptBodyY: 1914,
-      featureCardAY: 2156,
-      featureCardBY: 2461,
-      detailsTitleY: 2989,
-      detailsBodyY: 2993,
-    },
   }
 ];
 

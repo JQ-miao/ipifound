@@ -1,7 +1,8 @@
 import { asset } from "@/lib/asset";
+import { MirrorBleed } from "@/components/layout/MirrorBleed";
 import type { ReactNode } from "react";
 
-const CONSULTANTS = [
+export const CONSULTANTS = [
   {
     character: asset("/figma/contact/character-ip.png"),
     characterWidth: 100,
@@ -16,12 +17,12 @@ const CONSULTANTS = [
     ),
     codes: [
       {
-        src: asset("/figma/contact/qr-ip-wechat-block.png"),
-        alt: "微信客服二维码",
+        src: asset("/figma/contact/qr-ip-wechat.png"),
+        label: "微信客服",
       },
       {
-        src: asset("/figma/contact/qr-ip-xhs-block.png"),
-        alt: "小红书官方号二维码",
+        src: asset("/figma/contact/qr-ip-xhs.png"),
+        label: "小红书官方号",
       },
     ],
   },
@@ -39,12 +40,12 @@ const CONSULTANTS = [
     ),
     codes: [
       {
-        src: asset("/figma/contact/qr-brand-wechat-block.png"),
-        alt: "微信客服二维码",
+        src: asset("/figma/contact/qr-brand-wechat.png"),
+        label: "微信客服",
       },
       {
-        src: asset("/figma/contact/qr-brand-xhs-block.png"),
-        alt: "小红书官方号二维码",
+        src: asset("/figma/contact/qr-brand-xhs.png"),
+        label: "小红书官方号",
       },
     ],
   },
@@ -53,6 +54,18 @@ const CONSULTANTS = [
 export function Contact() {
   return (
     <section id="contact" className="relative h-[412px] w-full text-ink">
+      <MirrorBleed>
+        <img
+          loading="lazy"
+          decoding="async"
+          src={asset("/figma/contact/wave.svg")}
+          alt=""
+          width={1446.5}
+          height={418.391}
+          className="absolute max-w-none"
+          style={{ left: -3.312, top: -3.131 }}
+        />
+      </MirrorBleed>
       <img
         loading="lazy"
         decoding="async"
@@ -133,7 +146,7 @@ function ConsultantRow({
   characterHeight: number;
   gap: number;
   title: ReactNode;
-  codes: readonly { src: string; alt: string }[];
+  codes: readonly { src: string; label: string }[];
 }) {
   return (
     <div className="flex items-start" style={{ gap }}>
@@ -178,19 +191,27 @@ function ConsultantRow({
 
         <div className="flex items-start gap-4">
           {codes.map((code) => (
-            <img
-              loading="lazy"
-              decoding="async"
-              key={code.src}
-              src={code.src}
-              alt={code.alt}
-              width={100}
-              height={124}
-              className="h-[124px] w-[100px]"
-            />
+            <QrCode key={code.src} {...code} />
           ))}
         </div>
       </div>
     </div>
+  );
+}
+
+export function QrCode({ src, label }: { src: string; label: string }) {
+  return (
+    <figure className="flex w-[100px] flex-col items-center gap-2">
+      <img
+        loading="lazy"
+        decoding="async"
+        src={src}
+        alt={`${label}二维码`}
+        width={100}
+        height={100}
+        className="size-[100px] rounded-[3.42px] border-[0.5px] border-ink bg-white"
+      />
+      <figcaption className="text-[16px] leading-none font-medium whitespace-nowrap">{label}</figcaption>
+    </figure>
   );
 }

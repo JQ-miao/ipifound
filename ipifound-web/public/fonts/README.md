@@ -1,18 +1,16 @@
-Self-hosted fonts obtained from Google Fonts (https://fonts.google.com/).
-Noto Sans SC and Yomogi are subset to the current site's characters.
-Josefin Sans and Blinker include Latin text used by the site.
-Original copyright and SIL Open Font License notices accompany these files.
+Self-hosted fonts. Noto Sans SC, Josefin Sans and Blinker come from Google Fonts
+(https://fonts.google.com/) under the SIL Open Font License (notices alongside).
 
 Noto Sans SC: https://fonts.google.com/noto/specimen/Noto+Sans+SC
 Josefin Sans: https://fonts.google.com/specimen/Josefin+Sans
 Blinker: https://fonts.google.com/specimen/Blinker
-Yomogi: https://fonts.google.com/specimen/Yomogi
+hand.*: 851手書き雑フォント (851tegakizatsu) by 851 (https://pm85122.onamae.jp/851H_kktt.html),
+the handwriting face used in the Figma design; supplied by the design team.
 
-Figma's original 851tegakizatsu display titles/quotes are preserved as design
-artwork in public/design/results. Yomogi with Noto fallback is used for the
-remaining handwriting-style interface text. New characters may require
-regenerating the local subsets.
+Noto Sans SC and 851tegakizatsu are subset to every character in src/
+(listed in subset-chars.txt). After adding copy, regenerate:
 
-Delivery uses losslessly compressed WOFF2 copies generated from these same TTF
-subsets by scripts/optimize-fonts.py (fontTools + Brotli). Copyright, glyphs,
-weights, coverage, and licensing are unchanged; the TTF source subsets remain.
+  python scripts/subset-fonts.py <NotoSansSC[wght].ttf> <851tegaki_zatsu_normal_0883.ttf>
+  python scripts/optimize-fonts.py
+
+tests/font-coverage.test.mjs fails when src/ uses a character not in the subsets.

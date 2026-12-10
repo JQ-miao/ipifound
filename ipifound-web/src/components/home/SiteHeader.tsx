@@ -3,8 +3,8 @@ import Link from "next/link";
 
 export const NAV_LINKS = [
   { href: "/#home", id: "home", label: "Home" },
-  { href: "/service", id: "service", label: "service" },
-  { href: "/projects", id: "projects", label: "projects" },
+  { href: "/service", id: "service", label: "Service" },
+  { href: "/projects", id: "projects", label: "Projects" },
 ] as const;
 
 export type NavId = (typeof NAV_LINKS)[number]["id"];
@@ -18,6 +18,7 @@ export function SiteHeader({
     <header className="relative z-20 flex items-end justify-between px-[120px] pb-[24px] pt-[24px] text-[16px] tracking-[0.5px] text-ink">
       <Link
         href="/#home"
+        prefetch={false}
         aria-label="iPiFound 首页"
         className="pointer-events-auto relative block h-[64px] w-[220px] shrink-0"
       >
@@ -46,12 +47,12 @@ export function SiteHeader({
           <Link
             key={navLink.href}
             href={navLink.href}
+            // Prefetched payloads carry image preload hints (~1.2MB from /service) on every page.
+            prefetch={false}
             aria-current={navLink.id === active ? "page" : undefined}
-            className={
-              navLink.id === active
-                ? "font-nav relative z-10 font-bold"
-                : "font-nav relative z-10 font-normal"
-            }
+            className={`font-nav relative z-10 transition-colors duration-150 hover:text-radio active:translate-y-px active:text-radio ${
+              navLink.id === active ? "font-bold" : "font-normal"
+            }`}
           >
             {navLink.label}
           </Link>

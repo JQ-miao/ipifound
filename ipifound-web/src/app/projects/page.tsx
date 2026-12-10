@@ -13,7 +13,8 @@ export default function ProjectsPage() {
   return (
     <>
       <PageHeader active="projects" />
-      <main className="relative -mt-[112px] h-[2558px] w-[1440px] overflow-hidden text-ink">
+      {/* Extra 80px runs under Contact's torn top edge so the bushes meet it without a seam. */}
+      <main className="relative -mt-[112px] -mb-[80px] h-[2638px] w-[1440px] overflow-y-clip text-ink [--bleed:max(0px,calc((100vw-1440px)/2))]">
         {/* Shared scene is exported as HTML, so the tree appears before hydration. */}
         <ProjectArtwork layers={artwork.scenery as ArtworkLayer[]} />
         <Suspense fallback={<div aria-busy="true" aria-label="正在加载案例" />}>

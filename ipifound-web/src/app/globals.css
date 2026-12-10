@@ -51,9 +51,10 @@
 .sketch-button {
   color: var(--ink);
   cursor: pointer;
+  transition: color 150ms, transform 150ms;
 }
 .sketch-button:hover { color: var(--radio); }
-.sketch-button:active { color: white; }
+.sketch-button:active { color: white; transform: translateY(1px); }
 .sketch-button:hover .button-icon { filter: invert(35%) sepia(100%) saturate(4300%) hue-rotate(199deg); }
 .sketch-button:active .button-icon { filter: brightness(0) invert(1); }
 .sketch-button:hover .button-shape { content: var(--button-search-hover); }
@@ -73,8 +74,10 @@ a:focus-visible, button:focus-visible {
   border: 1.5px solid var(--ink);
   border-radius: 9px 7px 8px 6px;
   font-family: var(--font-hand);
+  transition: color 150ms, border-color 150ms, background-color 150ms;
 }
-.project-page:hover { color: var(--radio); }
+.project-page:hover { color: var(--radio); border-color: var(--radio); }
+.project-page:active { color: white; border-color: var(--radio); background-color: var(--radio); }
 
 html {
   scroll-behavior: smooth;
@@ -130,6 +133,13 @@ body {
     margin-left: auto;
     margin-right: auto;
   }
+}
+
+/* Spans the viewport from inside the 1440 canvas; below 1440 the zoomed canvas is already full width. */
+.full-bleed {
+  left: 50%;
+  width: max(100%, 100vw);
+  translate: -50% 0;
 }
 
 @media (prefers-reduced-motion: reduce) {
