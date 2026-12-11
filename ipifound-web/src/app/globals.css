@@ -55,10 +55,12 @@
 }
 .sketch-button:hover { color: var(--radio); }
 .sketch-button:active { color: white; transform: translateY(1px); }
-.sketch-button:hover .button-icon { filter: invert(35%) sepia(100%) saturate(4300%) hue-rotate(199deg); }
-.sketch-button:active .button-icon { filter: brightness(0) invert(1); }
+.sketch-button:hover .button-icon { content: var(--button-search-icon-hover); }
+.sketch-button:active .button-icon { content: var(--button-search-icon-pressed); }
 .sketch-button:hover .button-shape { content: var(--button-search-hover); }
 .sketch-button:active .button-shape { content: var(--button-search-pressed); }
+.sketch-button[aria-label]:hover .button-icon { content: var(--button-back-icon-hover); }
+.sketch-button[aria-label]:active .button-icon { content: var(--button-back-icon-pressed); }
 .sketch-button[aria-label]:hover .button-shape { content: var(--button-back-hover); }
 .sketch-button[aria-label]:active .button-shape { content: var(--button-back-pressed); }
 a:focus-visible, button:focus-visible {

@@ -131,7 +131,7 @@ function DateField({
         placeholder={placeholder}
         required={required}
         minLength={minLength}
-        className="font-hand h-full w-[156px] rounded-lg border-2 border-line bg-white pr-4 pl-2 text-right text-[18px] text-ink outline-none placeholder:text-ink/30 focus:border-radio"
+        className="font-hand h-full w-[156px] rounded-lg border-2 border-line bg-white pr-4 pl-2 text-right text-[18px] text-ink caret-[#3388c9] outline-none placeholder:text-ink/30 focus:border-radio [&:not(:focus):not(:placeholder-shown)]:border-[#c7c7c7]"
       />
       <span className="font-hand flex h-full w-[38px] items-center justify-center text-[18px] leading-[0.9]">
         {label}

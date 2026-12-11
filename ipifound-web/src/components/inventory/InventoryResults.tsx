@@ -31,8 +31,8 @@ export function InventoryResults({ backHref, backLabel, personality: p }: {
       <div className="px-[120px] pt-[30px]">
         <Link href={backHref} prefetch={false} aria-label={backLabel} className="sketch-button relative inline-flex h-[48px] w-[136px] items-center justify-center">
           <img decoding="async" src={asset("/figma/ui/btn-back.svg")} alt="" aria-hidden className="button-shape pointer-events-none absolute inset-[-2px] size-[calc(100%+4px)] max-w-none" />
-          <span className="relative z-10 flex items-center gap-[6px] leading-none">
-            <img decoding="async" src={asset("/figma/ui/btn-back-icon.svg")} alt="" aria-hidden className="button-icon size-[26px] shrink-0 -scale-x-100" />
+          <span className="relative z-10 flex items-center gap-[4px] leading-none">
+            <img decoding="async" src={asset("/figma/ui/btn-back-icon.svg")} alt="" aria-hidden className="button-icon size-[24px] shrink-0 -scale-x-100" />
             <OutlinedLabel name="back-label" />
           </span>
         </Link>

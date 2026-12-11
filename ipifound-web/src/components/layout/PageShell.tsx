@@ -10,6 +10,10 @@ export function PageShell({ children }: { children: ReactNode }) {
       "--button-search-pressed": `url("${asset("/design/ui/search-pressed.svg")}")`,
       "--button-back-hover": `url("${asset("/design/ui/back-hover.svg")}")`,
       "--button-back-pressed": `url("${asset("/design/ui/back-pressed.svg")}")`,
+      "--button-search-icon-hover": `url("${asset("/design/ui/search-go-hover.svg")}")`,
+      "--button-search-icon-pressed": `url("${asset("/design/ui/search-go-pressed.svg")}")`,
+      "--button-back-icon-hover": `url("${asset("/design/ui/back-icon-hover.svg")}")`,
+      "--button-back-icon-pressed": `url("${asset("/design/ui/back-icon-pressed.svg")}")`,
     } as CSSProperties}>
       <div className="home-canvas w-[1440px] bg-white">
         {children}
