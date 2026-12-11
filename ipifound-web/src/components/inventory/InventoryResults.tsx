@@ -4,13 +4,14 @@ import Link from "next/link";
 import { OutlinedLabel } from "@/components/ui/OutlinedLabel";
 import { InventoryGrid } from "@/components/inventory/InventoryGrid";
 
-// Figma draws mascots only on these zodiac pages; the dragon page still holds rabbit placeholders.
+// Figma draws mascots only on these zodiac pages.
 // Paths stay literal so scripts/optimize-assets.mjs can find them.
 const MASCOTS: Record<string, { icon: string; iconW: number; iconH: number; decor: string }> = {
   rat: { icon: "/figma/zodiacs/inventory/rat-icon.svg", iconW: 64, iconH: 52, decor: "/figma/zodiacs/inventory/rat-decor.svg" },
   ox: { icon: "/figma/zodiacs/inventory/ox-icon.svg", iconW: 68, iconH: 68, decor: "/figma/zodiacs/inventory/ox-decor.svg" },
   tiger: { icon: "/figma/zodiacs/inventory/tiger-icon.svg", iconW: 68, iconH: 68, decor: "/figma/zodiacs/inventory/tiger-decor.svg" },
   rabbit: { icon: "/figma/zodiacs/inventory/rabbit-icon.png", iconW: 68, iconH: 68, decor: "/figma/zodiacs/inventory/rabbit-decor.svg" },
+  dragon: { icon: "/figma/zodiacs/inventory/dragon-icon.png", iconW: 68, iconH: 68, decor: "/figma/zodiacs/inventory/dragon-decor.png" },
   horse: { icon: "/figma/zodiacs/inventory/horse-icon.svg", iconW: 68, iconH: 68, decor: "/figma/zodiacs/inventory/horse-decor.svg" },
   goat: { icon: "/figma/zodiacs/inventory/goat-icon.svg", iconW: 68, iconH: 68, decor: "/figma/zodiacs/inventory/goat-decor.svg" },
   monkey: { icon: "/figma/zodiacs/inventory/monkey-icon.svg", iconW: 68, iconH: 68, decor: "/figma/zodiacs/inventory/monkey-decor.svg" },
