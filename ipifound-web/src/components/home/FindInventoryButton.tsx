@@ -1,10 +1,19 @@
 import { asset } from "@/lib/asset";
 import { OutlinedLabel } from "@/components/ui/OutlinedLabel";
+import type { SoundName } from "@/lib/sound-engine";
 
-export function FindInventoryButton({ className }: { className?: string }) {
+export function FindInventoryButton({
+  className,
+  soundClick = "click",
+}: {
+  className?: string;
+  soundClick?: SoundName | "none";
+}) {
   return (
     <button
       type="submit"
+      data-sound-hover="hover"
+      data-sound-click={soundClick}
       className={`sketch-button relative flex h-[48px] w-[172px] items-center justify-center ${className ?? ""}`}
     >
       <img

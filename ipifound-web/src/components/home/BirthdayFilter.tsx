@@ -9,6 +9,7 @@ import { asset, link } from "@/lib/asset";
 import { useCallback, useState } from "react";
 import { getLuckyNumber } from "@/lib/date-personality";
 import { useRouter } from "next/navigation";
+import { playSound } from "@/lib/sound-engine";
 
 export function BirthdayFilter() {
   const router = useRouter();
@@ -43,11 +44,12 @@ export function BirthdayFilter() {
           日期可以是你的生日/公司破壳日/当然也可以是要你管！我就喜欢！的日子等等
         </p>
 
-        <form action={link("/inventory/")} className="mt-6 w-[598px]" onSubmit={(event) => {
+        <form action={link("/inventory/")} className="mt-6 w-[598px]" onInvalid={() => playSound("error")} onSubmit={(event) => {
           event.preventDefault();
           if (loadingTarget) return;
           const luckyNumber = getLuckyNumber(year, month, day);
           if (luckyNumber === null) {
+            playSound("error");
             const field = event.currentTarget.elements.namedItem("day") as HTMLInputElement;
             field.setCustomValidity("请填写有效的日期，例如 2026 年 11 月 16 日");
             field.reportValidity();
@@ -98,7 +100,7 @@ export function BirthdayFilter() {
             />
           </div>
 
-          <FindInventoryButton className="mt-9" />
+          <FindInventoryButton className="mt-9" soundClick="none" />
         </form>
       </div>
 
@@ -143,9 +145,15 @@ function DateField({
       <input
         name={name}
         value={value}
-        onChange={(event) =>
-          onChange(event.target.value.replace(/\D/g, "").slice(0, maxLength))
-        }
+        data-sound-click="hover"
+        onChange={(event) => {
+          const next = event.target.value.replace(/\D/g, "").slice(0, maxLength);
+          if (next !== value) {
+            const lastDigit = next.length > 0 ? Number(next[next.length - 1]) : 0;
+            playSound("inputTick", { index: lastDigit });
+          }
+          onChange(next);
+        }}
         inputMode="numeric"
         aria-label={label}
         autoComplete="off"

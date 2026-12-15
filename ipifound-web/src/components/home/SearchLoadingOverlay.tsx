@@ -9,6 +9,7 @@ import {
   getInventoryForPersonality,
 } from "@/lib/inventory";
 import type { ZodiacId } from "@/lib/zodiacs";
+import { playSound } from "@/lib/sound-engine";
 
 export type SearchLoadingTarget =
   | {
@@ -62,6 +63,7 @@ export function SearchLoadingOverlay({
     ).matches;
 
     if (reducedMotion) {
+      playSound("searchReveal");
       const finishTimer = window.setTimeout(onComplete, REDUCED_DURATION_MS);
       return () => {
         document.body.style.overflow = prevOverflow;
@@ -69,8 +71,15 @@ export function SearchLoadingOverlay({
       };
     }
 
-    const t1 = window.setTimeout(() => setStepIndex(1), 460);
-    const t2 = window.setTimeout(() => setStepIndex(2), 960);
+    playSound("searchStart");
+    const t1 = window.setTimeout(() => {
+      setStepIndex(1);
+      playSound("searchStep");
+    }, 460);
+    const t2 = window.setTimeout(() => {
+      setStepIndex(2);
+      playSound("searchReveal");
+    }, 960);
     const tDone = window.setTimeout(onComplete, TOTAL_DURATION_MS);
 
     return () => {

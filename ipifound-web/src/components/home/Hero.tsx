@@ -5,6 +5,7 @@ import { preload } from "react-dom";
 import { SiteHeader } from "./SiteHeader";
 import { asset } from "@/lib/asset";
 import { PosterVideo } from "@/components/ui/PosterVideo";
+import { playSound } from "@/lib/sound-engine";
 
 export function Hero() {
   preload(asset("/videos/hero-poster.jpg"), { as: "image", fetchPriority: "high" });
@@ -15,6 +16,7 @@ export function Hero() {
     const video = videoRef.current;
     if (!video) return;
     if (!video.paused && !video.ended) return;
+    playSound("play");
     if (video.ended) video.currentTime = 0;
     void video.play().catch(() => setPlaying(false));
   }
@@ -56,6 +58,7 @@ export function Hero() {
       >
         <span
           aria-hidden
+          data-sound-hover={playing ? undefined : "hover"}
           className={`absolute bottom-[64px] left-1/2 flex -translate-x-1/2 flex-col items-center gap-[10px] transition-opacity duration-200 ${
             playing ? "opacity-0" : "opacity-100"
           }`}

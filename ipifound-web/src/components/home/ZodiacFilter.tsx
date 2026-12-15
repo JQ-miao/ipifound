@@ -9,6 +9,7 @@ import { ZODIACS, type ZodiacId } from "@/lib/zodiacs";
 import { asset, link } from "@/lib/asset";
 import { useCallback, useState } from "react";
 import { useRouter } from "next/navigation";
+import { playSound } from "@/lib/sound-engine";
 
 const ART = {
   rat: { x: 2, y: 200, w: 48.8339, h: 57.9611, pw: 100, ph: 118 },
@@ -56,7 +57,7 @@ export function ZodiacFilter() {
           请选择你的生肖，或是最贴合你品牌气质的生肖，当然你也可以有你执着的选择啦~
         </p>
 
-        <form action={link("/inventory/zodiac/")} className="mt-8" onSubmit={(event) => {
+        <form action={link("/inventory/zodiac/")} className="mt-8" onInvalid={() => playSound("error")} onSubmit={(event) => {
           event.preventDefault();
           if (!selected || loadingTarget) return;
           const zodiac = ZODIACS.find((item) => item.id === selected);
@@ -81,6 +82,8 @@ export function ZodiacFilter() {
                 return (
                   <label
                     key={zodiac.id}
+                    data-sound-hover="zodiacHover"
+                    data-sound-index={index}
                     className="group relative flex h-[226px] w-[54px] cursor-pointer flex-col items-center justify-end"
                   >
                     {selected === zodiac.id && <span aria-hidden className="pointer-events-none absolute top-0 left-0 h-[166px] w-[54px]">
@@ -108,7 +111,10 @@ export function ZodiacFilter() {
                         value={zodiac.id}
                         required
                         checked={selected === zodiac.id}
-                        onChange={() => setSelected(zodiac.id)}
+                        onChange={() => {
+                          setSelected(zodiac.id);
+                          playSound("zodiacSelect", { index });
+                        }}
                         className="peer sr-only"
                       />
                       <img
@@ -136,7 +142,7 @@ export function ZodiacFilter() {
             </div>
           </fieldset>
 
-          <FindInventoryButton className="mt-6" />
+          <FindInventoryButton className="mt-6" soundClick="none" />
         </form>
       </div>
       {loadingTarget ? (

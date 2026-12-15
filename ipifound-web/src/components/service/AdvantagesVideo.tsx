@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import { asset } from "@/lib/asset";
 import { PosterVideo } from "@/components/ui/PosterVideo";
+import { playSound } from "@/lib/sound-engine";
 
 export function AdvantagesVideo() {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -12,9 +13,11 @@ export function AdvantagesVideo() {
     const video = videoRef.current;
     if (!video) return;
     if (video.paused) {
+      playSound("play");
       if (video.ended) video.currentTime = 0;
       void video.play().catch(() => setPlaying(false));
     } else {
+      playSound("pause");
       video.pause();
     }
   }
@@ -22,6 +25,7 @@ export function AdvantagesVideo() {
   return (
     <button
       type="button"
+      data-sound-hover="hover"
       className="group absolute cursor-pointer overflow-hidden rounded-[22px] bg-transparent p-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
       style={{ left: 220.96, top: 1873.5, width: 678.76, height: 415.02 }}
       onClick={togglePlayback}

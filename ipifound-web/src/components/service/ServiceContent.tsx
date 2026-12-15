@@ -272,6 +272,8 @@ export function ServiceContent() {
       <ArtLayer src="/figma/service/ul-adv-2.png" x={854.09} y={3347.04} w={106.71} h={12.31} />
       <a
         href="#steps"
+        data-sound-hover="hover"
+        data-sound-click="click"
         className="group absolute flex items-center justify-center transition-transform duration-150 hover:-translate-y-[3px] hover:-rotate-1 active:translate-y-[1px] active:rotate-0"
         style={{ left: 566, top: 3403, width: 337.57, height: 61.14 }}
         aria-label="把复杂的工作提前备好"

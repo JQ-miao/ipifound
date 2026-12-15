@@ -62,7 +62,13 @@ export function SiteFooter() {
       <div className="relative flex items-start gap-[354px] px-[124px] pt-[60px]">
         <div className="flex w-[455px] shrink-0 flex-col gap-[68px]">
           <div className="flex flex-col gap-9">
-            <Link href="/#home" prefetch={false} className="block h-7 w-[279px]">
+            <Link
+              href="/#home"
+              prefetch={false}
+              data-sound-hover="hover"
+              data-sound-click="brandChime"
+              className="block h-7 w-[279px]"
+            >
               <img
                 loading="lazy"
                 decoding="async"
@@ -144,7 +150,13 @@ export function SiteFooter() {
               <ul className="mt-4 text-[15px] leading-[1.8] font-medium">
                 {column.links.map((footerLink) => (
                   <li key={`${column.title}-${footerLink.label}`}>
-                    <Link href={footerLink.href} prefetch={false} className="transition-colors hover:text-lucky-yellow active:text-radio">
+                    <Link
+                      href={footerLink.href}
+                      prefetch={false}
+                      data-sound-hover="hover"
+                      data-sound-click="click"
+                      className="transition-colors hover:text-lucky-yellow active:text-radio"
+                    >
                       {footerLink.label}
                     </Link>
                   </li>

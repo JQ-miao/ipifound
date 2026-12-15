@@ -1,5 +1,6 @@
 import { Contact } from "@/components/home/Contact";
 import { SiteFooter } from "@/components/home/SiteFooter";
+import { SoundController } from "@/components/ui/SoundController";
 import { asset } from "@/lib/asset";
 import type { CSSProperties, ReactNode } from "react";
 
@@ -20,6 +21,7 @@ export function PageShell({ children }: { children: ReactNode }) {
         <Contact />
         <SiteFooter />
       </div>
+      <SoundController />
     </div>
   );
 }

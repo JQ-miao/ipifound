@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import { CONSULTANTS, QrCode } from "@/components/home/Contact";
+import { playSound } from "@/lib/sound-engine";
 
 const PAGE_SIZE = 12;
 
@@ -32,6 +33,7 @@ export function InventoryGrid({ items }: { items: InventoryGridItem[] }) {
   const visibleItems = items.slice(start, start + PAGE_SIZE);
 
   function open(item: InventoryGridItem) {
+    playSound("dialogOpen");
     setSelected(item);
     dialogRef.current?.showModal();
   }
@@ -39,6 +41,7 @@ export function InventoryGrid({ items }: { items: InventoryGridItem[] }) {
   function goToPage(nextPage: number) {
     const clamped = Math.max(1, Math.min(totalPages, nextPage));
     if (clamped === currentPage) return;
+    playSound("tabSwitch");
     setPage(clamped);
     gridRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
@@ -46,11 +49,13 @@ export function InventoryGrid({ items }: { items: InventoryGridItem[] }) {
   return (
     <>
       <ul ref={gridRef} className="mt-[30px] grid grid-cols-4 gap-[16px]">
-        {visibleItems.map((item) => (
+        {visibleItems.map((item, index) => (
           <li key={item.id} className="h-[248px] w-[236px]">
             <button
               type="button"
               onClick={() => open(item)}
+              data-sound-hover="cardHover"
+              data-sound-index={index}
               aria-haspopup="dialog"
               aria-label={`${item.alt}，咨询这个灵感`}
               style={{ backgroundColor: item.bg ?? "#ffffff" }}
@@ -86,6 +91,7 @@ export function InventoryGrid({ items }: { items: InventoryGridItem[] }) {
             type="button"
             onClick={() => goToPage(currentPage - 1)}
             disabled={currentPage === 1}
+            data-sound-hover="hover"
             aria-label="上一页"
             className="project-page cursor-pointer bg-white disabled:pointer-events-none disabled:opacity-40"
           >
@@ -99,6 +105,7 @@ export function InventoryGrid({ items }: { items: InventoryGridItem[] }) {
                 key={n}
                 type="button"
                 onClick={() => goToPage(n)}
+                data-sound-hover="hover"
                 aria-label={`第 ${n} 页`}
                 aria-current={active ? "page" : undefined}
                 className={`project-page cursor-pointer ${active ? "bg-lucky-yellow" : "bg-white"}`}
@@ -111,6 +118,7 @@ export function InventoryGrid({ items }: { items: InventoryGridItem[] }) {
             type="button"
             onClick={() => goToPage(currentPage + 1)}
             disabled={currentPage === totalPages}
+            data-sound-hover="hover"
             aria-label="下一页"
             className="project-page cursor-pointer bg-white disabled:pointer-events-none disabled:opacity-40"
           >
@@ -122,6 +130,7 @@ export function InventoryGrid({ items }: { items: InventoryGridItem[] }) {
       <dialog
         ref={dialogRef}
         aria-labelledby="inventory-contact-title"
+        onClose={() => playSound("dialogClose")}
         onClick={(event) => {
           if (event.target === event.currentTarget) event.currentTarget.close();
         }}
@@ -131,6 +140,7 @@ export function InventoryGrid({ items }: { items: InventoryGridItem[] }) {
           <button
             type="button"
             onClick={() => dialogRef.current?.close()}
+            data-sound-hover="hover"
             aria-label="关闭"
             className="absolute -top-[22px] -right-[22px] flex size-[44px] cursor-pointer items-center justify-center rounded-full border-[3px] border-ink bg-lucky-yellow text-[24px] leading-none transition-colors hover:text-radio active:bg-radio active:text-white"
           >
@@ -140,7 +150,11 @@ export function InventoryGrid({ items }: { items: InventoryGridItem[] }) {
           </button>
 
           {selected ? (
-            <figure className="relative w-[236px] shrink-0 -rotate-[3deg]">
+            <figure
+              data-sound-hover="cardHover"
+              data-sound-click="click"
+              className="relative w-[236px] shrink-0 -rotate-[3deg] cursor-pointer transition-transform duration-150 hover:rotate-0 active:scale-[0.98]"
+            >
               <span aria-hidden className="absolute -top-[12px] left-1/2 z-10 h-[24px] w-[88px] -translate-x-1/2 rotate-[4deg] bg-lucky-yellow/90" />
               <div
                 style={{ backgroundColor: selected.bg ?? "#ffffff" }}

@@ -20,6 +20,8 @@ export function SiteHeader({
         href="/#home"
         prefetch={false}
         aria-label="iPiFound 首页"
+        data-sound-hover="hover"
+        data-sound-click="brandChime"
         className="pointer-events-auto relative block h-[64px] w-[220px] shrink-0"
       >
         <img
@@ -50,6 +52,8 @@ export function SiteHeader({
             // Prefetched payloads carry image preload hints (~1.2MB from /service) on every page.
             prefetch={false}
             aria-current={navLink.id === active ? "page" : undefined}
+            data-sound-hover="hover"
+            data-sound-click="click"
             className={`font-nav relative z-10 transition-colors duration-150 hover:text-radio active:translate-y-px active:text-radio ${
               navLink.id === active ? "font-bold" : "font-normal"
             }`}

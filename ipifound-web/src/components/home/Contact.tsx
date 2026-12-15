@@ -201,7 +201,11 @@ function ConsultantRow({
 
 export function QrCode({ src, label }: { src: string; label: string }) {
   return (
-    <figure className="flex w-[100px] flex-col items-center gap-2">
+    <figure
+      data-sound-hover="hover"
+      data-sound-click="click"
+      className="flex w-[100px] cursor-pointer flex-col items-center gap-2 transition-transform duration-150 hover:-translate-y-[3px] active:translate-y-0"
+    >
       <img
         loading="lazy"
         decoding="async"
