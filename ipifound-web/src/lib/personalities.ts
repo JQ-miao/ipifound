@@ -11,4 +11,4 @@ export function getPersonality(id?: string): Personality {
 export function getNumberPersonality(number: number): Personality {
   return NUMBER_PERSONALITIES[number - 1] ?? NUMBER_PERSONALITIES[0];
 }
-export { isValidDate, getLuckyNumber } from "@/lib/date-personality";
+export { isValidDate, getLuckyNumber, parseLuckyNumber } from "@/lib/date-personality";

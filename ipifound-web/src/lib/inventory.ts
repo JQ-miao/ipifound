@@ -30,6 +30,24 @@ export type InventoryAsset = {
 
 export const INVENTORY_ASSETS = rawAssets as InventoryAsset[];
 
+export const COLOR_SWATCHES: Record<ColorSeries, string> = {
+  black: "#23242b",
+  white: "#f8f8f5",
+  yellow: "#f9d73b",
+  red: "#dc2e37",
+  green: "#38a852",
+  blue: "#2474f5",
+  gold: "#dfb458",
+  orange: "#f58624",
+  silver: "#c9cfd6",
+  brown: "#8f5630",
+  purple: "#7d42c7",
+  pink: "#f29db5",
+  darkGreen: "#16573b",
+  burgundy: "#7a1f2b",
+  champagne: "#f2dfc1",
+};
+
 /**
  * Exact color-series matching rules from Figma frame 259:8003.
  */

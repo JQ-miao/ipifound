@@ -1,9 +1,23 @@
 import Link from "next/link";
 import { InventoryResults } from "@/components/inventory/InventoryResults";
-import { getLuckyNumber, getNumberPersonality } from "@/lib/personalities";
+import {
+  getLuckyNumber,
+  getNumberPersonality,
+  parseLuckyNumber,
+} from "@/lib/personalities";
 
-export function BirthdayResults({ year = "", month = "", day = "" }: { year?: string; month?: string; day?: string }) {
-  const number = getLuckyNumber(year, month, day);
+export function BirthdayResults({
+  number: rawNumber,
+  year = "",
+  month = "",
+  day = "",
+}: {
+  number?: string | number;
+  year?: string;
+  month?: string;
+  day?: string;
+}) {
+  const number = parseLuckyNumber(rawNumber) ?? getLuckyNumber(year, month, day);
   if (number === null) return (
     <section className="mx-auto flex min-h-[600px] w-[1000px] flex-col items-start justify-center gap-6">
       <h1 className="text-[36px]">先选一个属于你的好日子</h1>

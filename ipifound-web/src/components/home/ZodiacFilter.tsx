@@ -1,9 +1,13 @@
 "use client";
 
 import { FindInventoryButton } from "@/components/home/FindInventoryButton";
-import { ZODIACS } from "@/lib/zodiacs";
+import {
+  SearchLoadingOverlay,
+  type SearchLoadingTarget,
+} from "@/components/home/SearchLoadingOverlay";
+import { ZODIACS, type ZodiacId } from "@/lib/zodiacs";
 import { asset, link } from "@/lib/asset";
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import { useRouter } from "next/navigation";
 
 const ART = {
@@ -23,7 +27,13 @@ const ART = {
 
 export function ZodiacFilter() {
   const router = useRouter();
-  const [selected, setSelected] = useState<string>("");
+  const [selected, setSelected] = useState<ZodiacId | "">("");
+  const [loadingTarget, setLoadingTarget] = useState<SearchLoadingTarget | null>(null);
+
+  const handleComplete = useCallback(() => {
+    if (!selected) return;
+    router.push(`/inventory/zodiac/?zodiac=${selected}`);
+  }, [router, selected]);
 
   return (
     <div id="zodiac" className="relative h-[466px] w-[1000px]">
@@ -48,7 +58,15 @@ export function ZodiacFilter() {
 
         <form action={link("/inventory/zodiac/")} className="mt-8" onSubmit={(event) => {
           event.preventDefault();
-          if (selected) router.push(`/inventory/zodiac/?zodiac=${selected}`);
+          if (!selected || loadingTarget) return;
+          const zodiac = ZODIACS.find((item) => item.id === selected);
+          if (!zodiac) return;
+          router.prefetch(`/inventory/zodiac/?zodiac=${zodiac.id}`);
+          setLoadingTarget({
+            mode: "zodiac",
+            zodiacId: zodiac.id,
+            zodiacName: zodiac.name,
+          });
         }}>
           <fieldset>
             <legend className="sr-only">生肖</legend>
@@ -121,6 +139,9 @@ export function ZodiacFilter() {
           <FindInventoryButton className="mt-6" />
         </form>
       </div>
+      {loadingTarget ? (
+        <SearchLoadingOverlay target={loadingTarget} onComplete={handleComplete} />
+      ) : null}
     </div>
   );
 }

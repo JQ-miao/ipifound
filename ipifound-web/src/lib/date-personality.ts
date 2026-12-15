@@ -11,3 +11,14 @@ export function getLuckyNumber(year: string, month: string, day: string): number
   const sum = [...`${year}${month}${day}`].reduce((total, digit) => total + Number(digit), 0);
   return ((sum - 1) % 9) + 1;
 }
+
+/** Parse a lucky number query parameter ("1"–"9"). */
+export function parseLuckyNumber(value?: string | number | null): number | null {
+  if (typeof value === "number") {
+    return Number.isInteger(value) && value >= 1 && value <= 9 ? value : null;
+  }
+  if (typeof value === "string" && /^[1-9]$/.test(value.trim())) {
+    return Number(value.trim());
+  }
+  return null;
+}

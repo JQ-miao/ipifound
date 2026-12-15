@@ -4,7 +4,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import ts from 'typescript';
 const source = readFileSync(new URL('../src/lib/date-personality.ts', import.meta.url), 'utf8');
 const javascript = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2017 } }).outputText;
-const { getLuckyNumber, isValidDate } = await import('data:text/javascript;base64,' + Buffer.from(javascript).toString('base64'));
+const { getLuckyNumber, isValidDate, parseLuckyNumber } = await import('data:text/javascript;base64,' + Buffer.from(javascript).toString('base64'));
 
 const designs = JSON.parse(readFileSync(new URL('../src/lib/design/personalities.json', import.meta.url), 'utf8'));
 
@@ -14,6 +14,17 @@ test('uses all date digits, preserves single digits, and reduces multiples of ni
   assert.equal(getLuckyNumber('2000', '1', '1'), 4);
   assert.equal(getLuckyNumber('2000', '01', '06'), 9);
   assert.equal(getLuckyNumber('2000', '01', '01'), getLuckyNumber('2000', '1', '1'));
+  assert.equal(getLuckyNumber('2026', '3', '4'), 8);
+});
+
+test('parses valid lucky number query parameters 1-9 and rejects invalid values', () => {
+  for (let n = 1; n <= 9; n++) {
+    assert.equal(parseLuckyNumber(String(n)), n);
+    assert.equal(parseLuckyNumber(n), n);
+  }
+  for (const bad of ['', '0', '10', '-1', 'abc', '1.5', null, undefined]) {
+    assert.equal(parseLuckyNumber(bad), null);
+  }
 });
 
 test('validates real dates, including leap years and century boundaries', () => {

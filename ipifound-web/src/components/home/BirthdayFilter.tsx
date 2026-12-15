@@ -1,9 +1,13 @@
 "use client";
 
 import { FindInventoryButton } from "@/components/home/FindInventoryButton";
+import {
+  SearchLoadingOverlay,
+  type SearchLoadingTarget,
+} from "@/components/home/SearchLoadingOverlay";
 import { asset, link } from "@/lib/asset";
-import { useState } from "react";
-import { isValidDate } from "@/lib/date-personality";
+import { useCallback, useState } from "react";
+import { getLuckyNumber } from "@/lib/date-personality";
 import { useRouter } from "next/navigation";
 
 export function BirthdayFilter() {
@@ -11,6 +15,12 @@ export function BirthdayFilter() {
   const [year, setYear] = useState("");
   const [month, setMonth] = useState("");
   const [day, setDay] = useState("");
+  const [loadingTarget, setLoadingTarget] = useState<SearchLoadingTarget | null>(null);
+
+  const handleComplete = useCallback(() => {
+    if (loadingTarget?.mode !== "birthday") return;
+    router.push(`/inventory/?number=${loadingTarget.luckyNumber}`);
+  }, [router, loadingTarget]);
 
   return (
     <div id="birthday" className="relative h-[292px] w-[1000px]">
@@ -35,12 +45,21 @@ export function BirthdayFilter() {
 
         <form action={link("/inventory/")} className="mt-6 w-[598px]" onSubmit={(event) => {
           event.preventDefault();
-          if (!isValidDate(year, month, day)) {
+          if (loadingTarget) return;
+          const luckyNumber = getLuckyNumber(year, month, day);
+          if (luckyNumber === null) {
             const field = event.currentTarget.elements.namedItem("day") as HTMLInputElement;
             field.setCustomValidity("请填写有效的日期，例如 2026 年 11 月 16 日");
             field.reportValidity();
           } else {
-            router.push(`/inventory/?${new URLSearchParams({ year, month, day })}`);
+            router.prefetch(`/inventory/?number=${luckyNumber}`);
+            setLoadingTarget({
+              mode: "birthday",
+              year,
+              month,
+              day,
+              luckyNumber,
+            });
           }
         }} onInput={(event) => {
           const form = event.currentTarget;
@@ -93,6 +112,9 @@ export function BirthdayFilter() {
         className="pointer-events-none absolute max-w-none"
         style={{ left: 693.765, top: 81.665, width: 236.162, height: 144.809 }}
       />
+      {loadingTarget ? (
+        <SearchLoadingOverlay target={loadingTarget} onComplete={handleComplete} />
+      ) : null}
     </div>
   );
 }
