@@ -1,4 +1,5 @@
 import { asset } from "@/lib/asset";
+import { getInventoryForPersonality } from "@/lib/inventory";
 import type { Personality } from "@/lib/personalities";
 import Link from "next/link";
 import { OutlinedLabel } from "@/components/ui/OutlinedLabel";
@@ -22,10 +23,13 @@ export function InventoryResults({ backHref, backLabel, personality: p }: {
   backHref: string; backLabel: string; personality: Personality;
 }) {
   const mascot = MASCOTS[p.id];
-  const items = Array.from({ length: 12 }, (_, i) => {
-    const n = String(i + 1).padStart(2, "0");
-    return { src: asset(`/figma/inventory/${n}.png`), alt: `${p.name}型灵感库存 ${n}` };
-  });
+  const items = getInventoryForPersonality(p.id).map((item, i) => ({
+    id: item.id,
+    src: asset(item.src),
+    alt: `${p.name}型灵感库存 ${String(i + 1).padStart(2, "0")}`,
+    fit: item.fit,
+    bg: item.bg,
+  }));
   return (
     <main className="bg-white text-ink">
       <div className="px-[120px] pt-[30px]">
@@ -65,15 +69,15 @@ export function InventoryResults({ backHref, backLabel, personality: p }: {
         </figure>
       </section>
       <section aria-label="适配的灵感库存" className="mx-auto mt-[40px] w-[1200px] pb-[80px]">
-        <div className="relative h-[1040px]">
+        <div className="relative pt-[38px]">
           <img decoding="async" src={asset("/figma/ui/pick-yours.svg")} alt="Pick yours!" width={230} height={78} className="pointer-events-none absolute top-0 left-[28px] z-10 h-[78px] w-[230px] max-w-none" />
-          <div className="absolute top-[38px] h-[1002px] w-full bg-[#f3f4eb] px-[104px] pt-[60px]">
+          <div className="relative min-h-[1002px] w-full bg-[#f3f4eb] px-[104px] pt-[60px] pb-[64px]">
             {mascot ? (
               <img decoding="async" src={asset(mascot.icon)} alt="" aria-hidden width={mascot.iconW} height={mascot.iconH} className="pointer-events-none absolute object-contain" style={{ left: 104 - 16 - mascot.iconW, top: 60, width: mascot.iconW, height: mascot.iconH }} />
             ) : null}
             <h2 className="text-[24px] leading-[24px] font-bold">{p.name}型品牌适配的灵感库存</h2>
             <p className="mt-[8px] h-[24px] text-[16px] leading-[24px]">{p.inventoryIntro}</p>
-            <InventoryGrid items={items} />
+            <InventoryGrid key={p.id} items={items} />
             {mascot ? (
               <img decoding="async" src={asset(mascot.decor)} alt="" aria-hidden className="pointer-events-none absolute right-[12px] bottom-[-16px] h-[100px] w-[100px] object-contain" />
             ) : null}
