@@ -5,6 +5,7 @@ import type { ProjectCaseArtwork } from "@/lib/design/project-cases";
 type Tile = { src: string; src2x: string; edge: string; height: number };
 
 const MARGIN = "calc(50vw - 720px)";
+const HERO_BLEED_WING = "max(calc(50vw - 720px + 36px), 260px)";
 /** Height of page background that runs under Contact's transparent torn top edge. */
 export const CONTACT_OVERLAP = 120;
 
@@ -42,7 +43,88 @@ export function CaseArtwork({ data }: { data: ProjectCaseArtwork }) {
       {tiles.map((tile, index) => {
         const y = tops[index];
         if (y >= data.contentHeight) return null;
-        const edge = { top: y, height: tile.height, width: MARGIN, backgroundImage: `url(${asset(tile.edge)})`, backgroundSize: "200% 100%", imageRendering: "pixelated" } as const;
+        const heroUrl = `url(${asset(tile.src)})`;
+        const edgeUrl = `url(${asset(tile.edge)})`;
+        const edge = { top: y, height: tile.height, width: MARGIN, backgroundImage: edgeUrl, backgroundSize: "200% 100%", imageRendering: "pixelated" } as const;
+        if (index === 0) {
+          const leftWingStyle = {
+            width: HERO_BLEED_WING,
+            backgroundImage: heroUrl,
+            backgroundSize: "2000% 100%",
+            backgroundPosition: "0% 0%",
+            backgroundRepeat: "no-repeat",
+          } as const;
+          const centerHeroStyle = {
+            backgroundImage: heroUrl,
+            backgroundSize: "100% 100%",
+            backgroundRepeat: "no-repeat",
+          } as const;
+          const rightWingStyle = {
+            width: HERO_BLEED_WING,
+            backgroundImage: heroUrl,
+            backgroundSize: "2000% 100%",
+            backgroundPosition: "100% 0%",
+            backgroundRepeat: "no-repeat",
+          } as const;
+          return [
+            <div
+              key={`${tile.src}-bleed`}
+              aria-hidden
+              className="case-hero-bleed full-bleed pointer-events-none absolute top-0 overflow-hidden"
+              style={{ height: tile.height }}
+            >
+              {/* Full-width opaque backstop prevents top/bottom/corner blur transparency from revealing page gray. */}
+              <div className="relative mx-auto h-full w-[1440px]">
+                <div
+                  className="absolute top-0 right-full h-full"
+                  style={{ width: MARGIN, backgroundImage: edgeUrl, backgroundSize: "200% 100%", backgroundPosition: "0 0" }}
+                />
+                <div className="absolute inset-0" style={centerHeroStyle} />
+                <div
+                  className="absolute top-0 left-full h-full"
+                  style={{ width: MARGIN, backgroundImage: edgeUrl, backgroundSize: "200% 100%", backgroundPosition: "100% 0" }}
+                />
+              </div>
+
+              {/* Filter sits on the full-viewport layer so Gaussian blur stays seamless across x=0 and x=1440. */}
+              <div className="absolute inset-0" style={{ filter: "blur(26px) saturate(1.06)" }}>
+                <div className="relative mx-auto h-full w-[1440px]">
+                  <div className="absolute top-0 right-full h-full -scale-x-100" style={leftWingStyle} />
+                  <div className="absolute inset-0" style={centerHeroStyle} />
+                  <div className="absolute top-0 left-full h-full -scale-x-100" style={rightWingStyle} />
+                </div>
+              </div>
+
+              {/* Gentle outer vignette draws focus toward the 1440px hero subject without creating a hard seam. */}
+              <div className="pointer-events-none absolute inset-0">
+                <div className="relative mx-auto h-full w-[1440px]">
+                  <div
+                    className="absolute top-0 right-full h-full"
+                    style={{ width: MARGIN, background: "linear-gradient(to left, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.08) 100%)" }}
+                  />
+                  <div
+                    className="absolute top-0 left-full h-full"
+                    style={{ width: MARGIN, background: "linear-gradient(to right, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.08) 100%)" }}
+                  />
+                </div>
+              </div>
+            </div>,
+            <img
+              key={tile.src}
+              src={asset(tile.src)}
+              srcSet={`${asset(tile.src)} 1x, ${asset(tile.src2x)} 2x`}
+              alt=""
+              aria-hidden
+              width={1440}
+              height={tile.height}
+              loading="eager"
+              fetchPriority="high"
+              decoding="async"
+              className="case-hero-feathered pointer-events-none absolute left-0 max-w-none select-none"
+              style={{ top: y, width: 1440, height: tile.height }}
+            />,
+          ];
+        }
         return [
           <div key={`${tile.src}-l`} aria-hidden className="pointer-events-none absolute right-full" style={{ ...edge, backgroundPosition: "0 0" }} />,
           <div key={`${tile.src}-r`} aria-hidden className="pointer-events-none absolute left-full" style={{ ...edge, backgroundPosition: "100% 0" }} />,
@@ -54,8 +136,8 @@ export function CaseArtwork({ data }: { data: ProjectCaseArtwork }) {
             aria-hidden
             width={1440}
             height={tile.height}
-            loading={index === 0 ? "eager" : "lazy"}
-            fetchPriority={index === 0 ? "high" : "auto"}
+            loading="lazy"
+            fetchPriority="auto"
             decoding="async"
             className="pointer-events-none absolute left-0 max-w-none select-none"
             style={{ top: y, width: 1440, height: tile.height }}

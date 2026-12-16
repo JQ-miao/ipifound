@@ -144,6 +144,42 @@ body {
   translate: -50% 0;
 }
 
+/* Wide-screen ambient blurred mirror bleed for project-case hero banners. */
+.case-hero-bleed {
+  display: none;
+}
+
+@media (min-width: 1441px) {
+  .case-hero-bleed {
+    display: block;
+  }
+
+  .case-hero-feathered {
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent 0px,
+      rgba(0, 0, 0, 0.25) 24px,
+      rgba(0, 0, 0, 0.72) 56px,
+      black 96px,
+      black calc(100% - 96px),
+      rgba(0, 0, 0, 0.72) calc(100% - 56px),
+      rgba(0, 0, 0, 0.25) calc(100% - 24px),
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      to right,
+      transparent 0px,
+      rgba(0, 0, 0, 0.25) 24px,
+      rgba(0, 0, 0, 0.72) 56px,
+      black 96px,
+      black calc(100% - 96px),
+      rgba(0, 0, 0, 0.72) calc(100% - 56px),
+      rgba(0, 0, 0, 0.25) calc(100% - 24px),
+      transparent 100%
+    );
+  }
+}
+
 @keyframes loader-backdrop-in {
   from { opacity: 0; }
   to { opacity: 1; }
