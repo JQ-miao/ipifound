@@ -1,0 +1,18 @@
+1:"$Sreact.fragment"
+2:I[6818,["500","static/chunks/500-b13bb91f5a6311b6.js","862","static/chunks/862-22146976fccde02d.js","307","static/chunks/307-ba3e186336bdf53d.js","25","static/chunks/25-46c1a9d05d1b1df5.js","974","static/chunks/app/page-3f9180e966d6d915.js"],"Hero"]
+3:I[1296,["500","static/chunks/500-b13bb91f5a6311b6.js","862","static/chunks/862-22146976fccde02d.js","307","static/chunks/307-ba3e186336bdf53d.js","25","static/chunks/25-46c1a9d05d1b1df5.js","974","static/chunks/app/page-3f9180e966d6d915.js"],"ZodiacFilter"]
+4:I[8739,["500","static/chunks/500-b13bb91f5a6311b6.js","862","static/chunks/862-22146976fccde02d.js","307","static/chunks/307-ba3e186336bdf53d.js","25","static/chunks/25-46c1a9d05d1b1df5.js","974","static/chunks/app/page-3f9180e966d6d915.js"],"BirthdayFilter"]
+5:I[484,[],"OutletBoundary"]
+6:"$Sreact.suspense"
+a:I[484,[],"ViewportBoundary"]
+b:I[484,[],"MetadataBoundary"]
+c:I[6869,[],"IconMark"]
+9:X
+0:{"buildId":"lsTOchV_ukwmdRuQxcqOr","data":[{"rsc":["$","$1","c",{"children":[[["$","$L2",null,{}],["$","section",null,{"className":"bg-white px-[220px] pb-20 pt-[100px] text-ink","children":["$","div",null,{"className":"mx-auto w-full max-w-[1000px]","children":[["$","h2",null,{"className":"font-heading-light text-[40px] leading-[1.2]","children":["想知道你的品牌人格与品牌幸运色吗？",["$","br",null,{}],"任选一种方式，揭晓答案"]}],["$","div",null,{"className":"mt-7 flex w-full flex-col gap-[34px]","children":[["$","$L3",null,{}],["$","$L4",null,{}]]}]]}]}]],null,["$","$L5",null,{"children":["$","$6",null,{"name":"Next.MetadataOutlet","children":"$@7"}]}]]}],"isPartial":"$@8","staleTime":"$9","varyParams":null},{"rsc":["$","$1","h",{"children":[null,["$","$La",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","div",null,{"hidden":true,"children":["$","$Lb",null,{"children":["$","$6",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"iPiFound X 鲲图智权"}],["$","meta","1",{"name":"description","content":"灵感现货总库存 — 根据生日与生肖选择最适合你的品牌方案"}],["$","link","2",{"rel":"icon","href":"/favicon.ico?603d046c9a6fdfbb","type":"image/x-icon","sizes":"16x16"}],["$","link","3",{"rel":"icon","href":"/icon.svg?7f0eb2692a299634","type":"image/svg+xml","sizes":"any"}],["$","$Lc","4",{}]]}]}]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"isPartial":"$@d","staleTime":"$9","varyParams":null}],"isUpgradeableISRFallback":false,"a":"$@e","rootVaryParams":null,"needsRuntimeRequest":"$@f"}
+7:null
+f:true
+9:300
+9:C
+e:0
+d:"$undefined"
+8:"$undefined"
