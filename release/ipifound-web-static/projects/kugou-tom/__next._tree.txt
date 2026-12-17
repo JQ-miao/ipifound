@@ -1,7 +1,7 @@
 :HL["/_next/static/media/48a9cc934bed23a9-s.p.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/_next/static/media/4aa719c5b61b2906-s.p.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/_next/static/media/5da6a53a408f7566-s.p.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
-:HL["/_next/static/css/fa3c5b1e7502de3f.css","style"]
+:HL["/_next/static/css/83c1f6d2e214abfd.css","style"]
 :HL["/optimized/54d17bbf705f359e8076.webp","image"]
 :HL["/optimized/fa82184bca54dd5619f8.webp","image"]
 :HL["/optimized/689522f75a7baf4ad8a9.webp","image"]
@@ -34,4 +34,4 @@
 :HL["/optimized/cases/kugou-tom/details-blue.webp","image"]
 :HL["/optimized/cases/kugou-tom/details-yellow.webp","image"]
 :HL["/optimized/cases/kugou-tom/details-fence.webp","image"]
-0:{"tree":{"name":"","param":null,"prefetchHints":4112,"slots":{"children":{"name":"projects","param":null,"prefetchHints":4160,"slots":{"children":{"name":"slug","param":{"type":"d","key":"kugou-tom","siblings":[]},"prefetchHints":4192,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":4256,"slots":null}}}}}}},"staleTime":300,"buildId":"lsTOchV_ukwmdRuQxcqOr"}
+0:{"tree":{"name":"","param":null,"prefetchHints":4112,"slots":{"children":{"name":"projects","param":null,"prefetchHints":4160,"slots":{"children":{"name":"slug","param":{"type":"d","key":"kugou-tom","siblings":[]},"prefetchHints":4192,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":4256,"slots":null}}}}}}},"staleTime":300,"buildId":"JfKjn0HMYlt9vB0pbw1nd"}
